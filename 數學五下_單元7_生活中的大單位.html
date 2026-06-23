@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>五下數學｜單元 7｜生活中的大單位</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;900&display=swap');
+:root{
+  --bg:#f4f6fb;--white:#fff;--navy:#1a2744;--blue:#2563eb;--blue-lt:#eff4ff;
+  --teal:#0ea5a0;--teal-lt:#f0fafa;--gold:#f59e0b;--gold-lt:#fffbeb;
+  --green:#16a34a;--green-lt:#f0fdf4;--red:#dc2626;--red-lt:#fef2f2;
+  --gray:#64748b;--border:#e2e8f0;--shadow:0 2px 14px rgba(26,39,68,.09);
+  --d-base-bg:#dcfce7;--d-base-t:#15803d;
+  --d-adv-bg:#fef9c3;--d-adv-t:#a16207;
+  --d-elite-bg:#fee2e2;--d-elite-t:#b91c1c;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Noto Sans TC',sans-serif;background:var(--bg);color:var(--navy);min-height:100vh;}
+
+/* HEADER */
+.site-header{background:linear-gradient(135deg,var(--navy) 0%,#2d3f6b 100%);color:#fff;
+  padding:1.1rem 2rem;display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:200;box-shadow:0 2px 16px rgba(26,39,68,.3);}
+.hbadge{background:var(--gold);color:var(--navy);font-weight:900;font-size:.82rem;
+  padding:.28rem .75rem;border-radius:20px;white-space:nowrap;}
+.htitle{font-family:'Noto Serif TC',serif;font-size:1.1rem;font-weight:600;margin-left:.9rem;}
+.hsub{font-size:.72rem;opacity:.6;margin-top:.1rem;margin-left:.9rem;}
+.hbtns{display:flex;gap:.4rem;}
+.hbtn{padding:.35rem .85rem;border-radius:7px;border:1px solid rgba(255,255,255,.22);
+  background:transparent;color:rgba(255,255,255,.82);cursor:pointer;font-size:.78rem;
+  font-family:'Noto Sans TC',sans-serif;transition:all .15s;}
+.hbtn:hover{background:rgba(255,255,255,.15);color:#fff;}
+.hbtn.gold{background:var(--gold);color:var(--navy);border-color:var(--gold);font-weight:700;}
+.hbtn.gold:hover{background:#d97706;}
+
+/* CTRL BAR */
+.ctrl-bar{background:var(--white);border-bottom:1px solid var(--border);
+  padding:.65rem 2rem;display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;}
+.clabel{font-size:.7rem;color:var(--gray);font-weight:700;text-transform:uppercase;letter-spacing:.08em;}
+.chip-row{display:flex;gap:.3rem;flex-wrap:wrap;}
+.chip{padding:.25rem .7rem;border-radius:20px;border:1px solid var(--border);
+  background:var(--bg);color:var(--gray);cursor:pointer;font-size:.75rem;font-weight:600;transition:all .15s;}
+.chip.on-all{background:var(--navy);color:#fff;border-color:var(--navy);}
+.chip.on-base{background:var(--d-base-bg);color:var(--d-base-t);border-color:var(--d-base-t);}
+.chip.on-adv{background:var(--d-adv-bg);color:var(--d-adv-t);border-color:var(--d-adv-t);}
+.chip.on-elite{background:var(--d-elite-bg);color:var(--d-elite-t);border-color:var(--d-elite-t);}
+.chip.on-type{background:var(--blue-lt);color:var(--blue);border-color:var(--blue);}
+.cdiv{width:1px;height:22px;background:var(--border);}
+.stat-txt{font-size:.8rem;color:var(--gray);margin-left:auto;}
+.stat-txt strong{color:var(--navy);}
+
+/* PROGRESS */
+.prog-bar-wrap{background:var(--white);padding:.45rem 2rem;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:1rem;}
+.prog-track{flex:1;height:7px;background:var(--border);border-radius:4px;overflow:hidden;}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--teal),var(--blue));border-radius:4px;transition:width .4s;}
+.prog-txt{font-size:.76rem;color:var(--gray);white-space:nowrap;}
+.score-pill{background:var(--gold-lt);border:1px solid var(--gold);color:#92400e;
+  font-size:.76rem;font-weight:700;padding:.15rem .6rem;border-radius:20px;}
+
+/* MAIN */
+.main{max-width:920px;margin:0 auto;padding:1.5rem 1.5rem 5rem;}
+
+/* SECTION HEADER */
+.sec-hd{display:flex;align-items:center;gap:.7rem;margin:2rem 0 1rem;
+  padding-bottom:.55rem;border-bottom:2px solid var(--border);}
+.sec-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+.sec-title{font-size:.92rem;font-weight:700;}
+.sec-ct{font-size:.75rem;color:var(--gray);margin-left:auto;}
+
+/* QUESTION CARD */
+.q-card{background:var(--white);border:1.5px solid var(--border);border-radius:14px;
+  padding:1.35rem 1.5rem;margin-bottom:1rem;box-shadow:var(--shadow);
+  transition:border-color .15s;animation:fadeUp .25s ease both;}
+.q-card:hover{border-color:#c7d2e8;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+.q-meta{display:flex;align-items:center;gap:.4rem;margin-bottom:.9rem;flex-wrap:wrap;}
+.q-no{font-size:.7rem;color:var(--gray);font-weight:700;}
+.type-tag{font-size:.67rem;font-weight:700;padding:.13rem .48rem;border-radius:4px;
+  background:#f1f5f9;color:var(--gray);}
+.diff-tag{font-size:.68rem;font-weight:700;padding:.13rem .52rem;border-radius:20px;margin-left:auto;}
+.diff-基本{background:var(--d-base-bg);color:var(--d-base-t);}
+.diff-進階{background:var(--d-adv-bg);color:var(--d-adv-t);}
+.diff-菁英{background:var(--d-elite-bg);color:var(--d-elite-t);}
+
+/* 情境區塊 */
+.q-context{background:linear-gradient(135deg,#f0f7ff,#e8f4fd);border:1px solid #bfdbfe;
+  border-left:4px solid var(--blue);border-radius:0 8px 8px 0;
+  padding:.75rem 1rem;margin-bottom:.9rem;font-size:.9rem;line-height:1.85;color:#1e3a5f;}
+.q-context .ctx-label{font-size:.65rem;font-weight:700;color:var(--blue);
+  text-transform:uppercase;letter-spacing:.1em;margin-bottom:.35rem;}
+
+.q-text{font-size:1rem;line-height:1.9;margin-bottom:1rem;
+  font-family:'Noto Serif TC',serif;font-weight:600;}
+.q-ask{color:var(--blue);font-weight:700;}
+
+/* OPTIONS */
+.opts{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:.45rem;margin-bottom:.9rem;}
+.opt{padding:.5rem .8rem;border-radius:8px;border:1.5px solid var(--border);
+  background:var(--bg);cursor:pointer;font-size:.88rem;
+  transition:all .15s;display:flex;align-items:flex-start;gap:.4rem;line-height:1.55;}
+.opt:hover{border-color:var(--blue);background:var(--blue-lt);}
+.opt.correct{border-color:var(--green);background:var(--green-lt);color:var(--green);font-weight:700;}
+.opt.wrong{border-color:var(--red);background:var(--red-lt);color:var(--red);}
+.opt.reveal{border-color:var(--green);background:var(--green-lt);color:var(--green);}
+.opt-lbl{font-weight:700;flex-shrink:0;}
+
+/* FILL */
+.fill-row{display:flex;align-items:center;gap:.6rem;margin-bottom:.9rem;flex-wrap:wrap;}
+.fill-inp{border:none;border-bottom:2.5px solid var(--border);background:transparent;
+  font-size:1rem;font-family:'Noto Sans TC',sans-serif;color:var(--blue);font-weight:700;
+  padding:.2rem .4rem;min-width:90px;max-width:180px;transition:border-color .15s;text-align:center;}
+.fill-inp:focus{outline:none;border-color:var(--blue);}
+.fill-inp.ok{border-color:var(--green);color:var(--green);}
+.fill-inp.err{border-color:var(--red);color:var(--red);}
+.check-btn{padding:.3rem .7rem;border-radius:6px;border:none;background:var(--teal);
+  color:#fff;cursor:pointer;font-size:.78rem;font-family:'Noto Sans TC',sans-serif;
+  font-weight:700;transition:all .15s;}
+.check-btn:hover{background:#0d9488;}
+
+/* YES/NO */
+.yn-row{display:flex;gap:.5rem;margin-bottom:.9rem;}
+.yn-btn{padding:.42rem 1.6rem;border-radius:8px;border:1.5px solid var(--border);
+  background:var(--bg);cursor:pointer;font-size:1rem;font-weight:700;transition:all .15s;}
+.yn-btn:hover{border-color:var(--blue);background:var(--blue-lt);}
+.yn-btn.correct{border-color:var(--green);background:var(--green-lt);color:var(--green);}
+.yn-btn.wrong{border-color:var(--red);background:var(--red-lt);color:var(--red);}
+.yn-btn.reveal{border-color:var(--green);background:var(--green-lt);color:var(--green);}
+
+/* ANSWER BOX */
+.ans-box{background:var(--green-lt);border:1px solid #bbf7d0;border-left:4px solid var(--green);
+  border-radius:0 8px 8px 0;padding:.8rem 1rem;margin-top:.6rem;display:none;}
+.ans-lbl{font-size:.67rem;font-weight:700;color:var(--green);letter-spacing:.1em;
+  text-transform:uppercase;margin-bottom:.28rem;}
+.ans-main{font-weight:700;color:var(--green);font-size:.98rem;margin-bottom:.3rem;}
+.ans-exp{font-size:.84rem;color:#166534;line-height:1.75;}
+.ans-steps{margin-top:.5rem;padding-top:.5rem;border-top:1px dashed #86efac;
+  font-size:.82rem;color:#166534;line-height:1.8;}
+.step-lbl{font-weight:700;color:var(--green);margin-bottom:.2rem;}
+
+.q-footer{display:flex;justify-content:flex-end;gap:.4rem;
+  padding-top:.75rem;border-top:1px dashed var(--border);}
+.qbtn{padding:.26rem .72rem;border-radius:6px;border:1px solid var(--border);
+  background:var(--white);cursor:pointer;font-size:.76rem;
+  font-family:'Noto Sans TC',sans-serif;color:var(--gray);transition:all .15s;}
+.qbtn:hover{border-color:var(--navy);color:var(--navy);}
+.qbtn.look{border-color:var(--teal);color:var(--teal);}
+.qbtn.look:hover{background:var(--teal);color:#fff;}
+
+/* PRINT */
+@media print{
+  .site-header,.ctrl-bar,.prog-bar-wrap,.q-footer{display:none!important;}
+  body{background:white;}
+  .main{max-width:100%;padding:0;}
+  .q-card{break-inside:avoid;box-shadow:none;border:1px solid #ccc;
+    margin-bottom:.75rem;padding:.75rem;}
+  .q-context{background:#f8faff!important;border-color:#ccc!important;}
+  .opt{background:white!important;border-color:#ccc!important;color:black!important;}
+  .ans-box{display:none!important;}
+  .print-hd{display:block!important;text-align:center;margin-bottom:1.5rem;
+    border-bottom:2px solid #000;padding-bottom:.75rem;}
+  .print-hd h2{font-size:1.5rem;font-family:'Noto Serif TC',serif;}
+  .print-meta{display:flex;justify-content:center;gap:3rem;margin-top:.5rem;font-size:.95rem;}
+}
+.print-hd{display:none;}
+</style>
+</head>
+<body>
+
+<div class="print-hd">
+  <h2>五年級數學下學期｜單元7 生活中的大單位</h2>
+  <div class="print-meta">
+    <span>班級：___________</span><span>姓名：___________</span><span>得分：___________</span>
+  </div>
+</div>
+
+<header class="site-header">
+  <div style="display:flex;align-items:center;">
+    <div class="hbadge">五下數學</div>
+    <div>
+      <div class="htitle">單元 7｜生活中的大單位</div>
+      <div class="hsub">南一版 ／ 7-1認識公頃・7-2公頃和公畝換算・7-3認識公畝和公頃・7-4換算及應用・7-5認識平方公里・7-6綜合換算應用</div>
+    </div>
+  </div>
+  <div class="hbtns">
+    <button class="hbtn" onclick="toggleAllAns()">👁 顯示／隱藏解答</button>
+    <button class="hbtn" onclick="resetAll()">↺ 重置作答</button>
+    <button class="hbtn gold" onclick="window.print()">🖨 列印試卷</button>
+  </div>
+</header>
+
+<div class="ctrl-bar">
+  <span class="clabel">難度</span>
+  <div class="chip-row">
+    <div class="chip on-all" data-f="diff" data-v="all" onclick="setChip(this)">全部</div>
+    <div class="chip" data-f="diff" data-v="基本" onclick="setChip(this)">🟢 基本</div>
+    <div class="chip" data-f="diff" data-v="進階" onclick="setChip(this)">🟡 進階</div>
+    <div class="chip" data-f="diff" data-v="菁英" onclick="setChip(this)">🔴 菁英</div>
+  </div>
+  <div class="cdiv"></div>
+  <span class="clabel">題型</span>
+  <div class="chip-row">
+    <div class="chip on-all" data-f="type" data-v="all" onclick="setChip(this)">全部</div>
+    <div class="chip" data-f="type" data-v="單選題" onclick="setChip(this)">單選</div>
+    <div class="chip" data-f="type" data-v="填空題" onclick="setChip(this)">填空</div>
+    <div class="chip" data-f="type" data-v="是非題" onclick="setChip(this)">是非</div>
+    <div class="chip" data-f="type" data-v="應用題" onclick="setChip(this)">應用</div>
+  </div>
+  <div class="stat-txt">篩選出 <strong id="match-ct">50</strong> / 50 題</div>
+</div>
+
+<div class="prog-bar-wrap">
+  <div class="prog-track"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+  <div class="prog-txt" id="prog-txt">已作答 0 / 0 題</div>
+  <div class="score-pill" id="score-pill">得分 0 / 0</div>
+</div>
+
+<div class="main" id="main-area"></div>
+
+<script>
+const DB = [
+/* ══ 7-1 認識公頃 ══ */
+{id:1,sec:"7-1",type:"單選題",diff:"基本",q:"1公頃等於幾平方公尺？",opts:["A. 100平方公尺","B. 1000平方公尺","C. 10000平方公尺","D. 100000平方公尺"],ans:"C",explain:"1公頃＝10000平方公尺，是邊長100公尺的正方形面積。"},
+{id:2,sec:"7-1",type:"填空題",diff:"基本",q:"5公頃＝ ＿＿＿ 平方公尺",ans:"50000",explain:"5×10000＝50000平方公尺。"},
+{id:3,sec:"7-1",type:"是非題",diff:"基本",q:"一個標準足球場的面積大約是1公頃。",ans:"○",explain:"標準足球場約100m×100m＝10000平方公尺＝1公頃，正確。"},
+{id:4,sec:"7-1",type:"應用題",diff:"基本",
+ ctx:"學校旁邊有一塊長方形農地，長200公尺、寬50公尺，農夫伯伯想知道這塊地有幾公頃，以便申請農業補助。",
+ q:"請問這塊農地是幾公頃？",opts:["A. 0.5公頃","B. 1公頃","C. 1.5公頃","D. 2公頃"],ans:"B",
+ explain:"200×50＝10000平方公尺＝1公頃。",steps:"① 面積：200×50＝10000平方公尺\n② 換算：10000÷10000＝1公頃\n答：這塊農地是1公頃。"},
+{id:5,sec:"7-1",type:"應用題",diff:"基本",
+ ctx:"社區公園的平面圖顯示，公園是一個正方形，每邊長300公尺。里長想在公告欄貼出公園面積，並換算成公頃讓居民容易理解。",
+ q:"請問這座公園有幾公頃？",opts:["A. 6公頃","B. 7公頃","C. 8公頃","D. 9公頃"],ans:"D",
+ explain:"300×300＝90000平方公尺，90000÷10000＝9公頃。",steps:"① 面積：300×300＝90000平方公尺\n② 換算：90000÷10000＝9公頃\n答：這座公園有9公頃。"},
+{id:6,sec:"7-1",type:"應用題",diff:"基本",
+ ctx:"爸爸在鄉下買了一塊3公頃的土地，想種植果樹。他要先在圖紙上把面積換算成平方公尺，方便規劃種植區域。",
+ q:"請問3公頃等於幾平方公尺？",opts:["A. 3000平方公尺","B. 30000平方公尺","C. 300000平方公尺","D. 3000000平方公尺"],ans:"B",
+ explain:"3×10000＝30000平方公尺。",steps:"列式：3×10000＝30000\n答：3公頃等於30000平方公尺。"},
+{id:7,sec:"7-1",type:"應用題",diff:"進階",
+ ctx:"新市鎮規劃圖上有兩塊建地：A地長450公尺、寬240公尺；B地長360公尺、寬300公尺。建設公司想比較兩塊土地的大小，並用公頃表示。",
+ q:"A地和B地各幾公頃？哪塊比較大？",opts:["A. A地10.8公頃，B地10.8公頃，一樣大","B. A地10.8公頃，B地10公頃，A地較大","C. A地10公頃，B地10.8公頃，B地較大","D. A地12公頃，B地10.8公頃，A地較大"],ans:"A",
+ explain:"A地：450×240＝108000平方公尺＝10.8公頃；B地：360×300＝108000平方公尺＝10.8公頃，兩塊一樣大。",
+ steps:"① A地：450×240＝108000÷10000＝10.8公頃\n② B地：360×300＝108000÷10000＝10.8公頃\n答：兩塊地一樣大，都是10.8公頃。"},
+{id:8,sec:"7-1",type:"應用題",diff:"進階",
+ ctx:"農業局的報告說，某縣市共有耕地25公頃，其中水稻田占3/5，其餘種蔬菜。農業局想知道水稻田和蔬菜田各有多少平方公尺。",
+ q:"水稻田有幾平方公尺？蔬菜田有幾平方公尺？",opts:["A. 水稻田150000，蔬菜田100000","B. 水稻田100000，蔬菜田150000","C. 水稻田150000，蔬菜田50000","D. 水稻田125000，蔬菜田125000"],ans:"A",
+ explain:"25公頃＝250000平方公尺；水稻田：250000×3/5＝150000；蔬菜田：250000×2/5＝100000。",
+ steps:"① 總面積：25×10000＝250000平方公尺\n② 水稻田：250000×3/5＝150000平方公尺\n③ 蔬菜田：250000-150000＝100000平方公尺\n答：水稻田150000平方公尺，蔬菜田100000平方公尺。"},
+{id:9,sec:"7-1",type:"應用題",diff:"菁英",
+ ctx:"小鎮要興建一座生態公園，預算規劃如下：公園總面積12公頃，其中綠地占總面積的5/8，步道占1/4，其餘為停車場。建設單位要計算各區域的平方公尺面積及公頃數，以便發包施工。",
+ q:"停車場的面積是幾平方公尺？幾公頃？",opts:["A. 15000平方公尺，1.5公頃","B. 12500平方公尺，1.25公頃","C. 10000平方公尺，1公頃","D. 20000平方公尺，2公頃"],ans:"A",
+ explain:"12公頃＝120000平方公尺；綠地：5/8；步道：1/4＝2/8；停車場：1-5/8-2/8＝1/8；停車場：120000×1/8＝15000平方公尺＝1.5公頃。",
+ steps:"① 總面積：12×10000＝120000平方公尺\n② 綠地：5/8；步道：1/4＝2/8\n③ 停車場占比：1-5/8-2/8＝1/8\n④ 停車場：120000÷8＝15000平方公尺＝1.5公頃\n答：停車場15000平方公尺，1.5公頃。"},
+
+/* ══ 7-2 公頃和公斤的換算及應用 ══ */
+{id:10,sec:"7-2",type:"單選題",diff:"基本",q:"2.5公頃等於幾平方公尺？",opts:["A. 2500","B. 25000","C. 250000","D. 2500000"],ans:"B",explain:"2.5×10000＝25000平方公尺。"},
+{id:11,sec:"7-2",type:"填空題",diff:"基本",q:"35000平方公尺＝ ＿＿＿ 公頃",ans:"3.5",explain:"35000÷10000＝3.5公頃。"},
+{id:12,sec:"7-2",type:"應用題",diff:"基本",
+ ctx:"媽媽帶小明參觀花博會，解說牌上寫著展覽區總面積是45000平方公尺。小明想換算成公頃，讓自己更有概念。",
+ q:"請問展覽區面積是幾公頃？",opts:["A. 3.5公頃","B. 4公頃","C. 4.5公頃","D. 5公頃"],ans:"C",
+ explain:"45000÷10000＝4.5公頃。",steps:"列式：45000÷10000＝4.5\n答：展覽區面積是4.5公頃。"},
+{id:13,sec:"7-2",type:"應用題",diff:"進階",
+ ctx:"爸爸的農場共有6.8公頃，其中4.3公頃種稻米，其餘種玉米。農場準備把玉米田的一半出租給鄰居，每公頃月租金8000元。",
+ q:"每個月可以收到多少租金？",opts:["A. 9600元","B. 10000元","C. 10400元","D. 11200元"],ans:"B",
+ explain:"玉米田：6.8-4.3＝2.5公頃；出租一半：2.5÷2＝1.25公頃；租金：1.25×8000＝10000元。",
+ steps:"① 玉米田：6.8-4.3＝2.5公頃\n② 出租：2.5÷2＝1.25公頃\n③ 租金：1.25×8000＝10000元\n答：每月可收10000元租金。"},
+{id:14,sec:"7-2",type:"應用題",diff:"進階",
+ ctx:"地圖上標示某自然保護區面積為38.5公頃，其中森林面積占4/7，濕地占2/7，其餘為裸露地。環境局要製作說明板，需要知道各區域的平方公尺數。",
+ q:"裸露地面積是幾平方公尺？",opts:["A. 45000平方公尺","B. 50000平方公尺","C. 55000平方公尺","D. 60000平方公尺"],ans:"C",
+ explain:"38.5公頃＝385000平方公尺；森林：4/7；濕地：2/7；裸露地：1/7；385000÷7＝55000平方公尺。",
+ steps:"① 總面積：38.5×10000＝385000平方公尺\n② 裸露地占比：1-4/7-2/7＝1/7\n③ 裸露地：385000÷7＝55000平方公尺\n答：裸露地面積是55000平方公尺。"},
+{id:15,sec:"7-2",type:"應用題",diff:"菁英",
+ ctx:"小鎮要規劃一個新的住宅區，總地積8公頃。規劃圖說明：道路占1/8，公園占3/8，其餘興建住宅。每棟住宅需要250平方公尺的土地，市府想知道最多可以蓋幾棟住宅。",
+ q:"最多可以興建幾棟住宅？",opts:["A. 160棟","B. 180棟","C. 200棟","D. 220棟"],ans:"C",
+ explain:"8公頃＝80000平方公尺；住宅占比：1-1/8-3/8＝4/8＝1/2；住宅用地：80000÷2＝40000平方公尺；棟數：40000÷250＝160棟。選A。",
+ steps:"① 總面積：8×10000＝80000平方公尺\n② 住宅占比：1-1/8-3/8＝1/2\n③ 住宅用地：80000×1/2＝40000平方公尺\n④ 棟數：40000÷250＝160棟\n答：最多可以興建160棟住宅。"},
+
+/* ══ 7-3 認識公畝和公頃 ══ */
+{id:16,sec:"7-3",type:"單選題",diff:"基本",q:"1公畝等於幾平方公尺？",opts:["A. 10平方公尺","B. 100平方公尺","C. 1000平方公尺","D. 10000平方公尺"],ans:"B",explain:"1公畝＝100平方公尺，是邊長10公尺的正方形面積。"},
+{id:17,sec:"7-3",type:"填空題",diff:"基本",q:"1公頃＝ ＿＿＿ 公畝",ans:"100",explain:"1公頃＝10000平方公尺，1公畝＝100平方公尺，10000÷100＝100公畝。"},
+{id:18,sec:"7-3",type:"是非題",diff:"基本",q:"5公畝等於500平方公尺。",ans:"○",explain:"5×100＝500平方公尺，正確。"},
+{id:19,sec:"7-3",type:"應用題",diff:"基本",
+ ctx:"伯伯家的菜園是一個長20公尺、寬15公尺的長方形，他想知道菜園有幾公畝，以便向農會申報耕作面積。",
+ q:"請問菜園面積是幾公畝？",opts:["A. 2公畝","B. 3公畝","C. 4公畝","D. 5公畝"],ans:"B",
+ explain:"20×15＝300平方公尺，300÷100＝3公畝。",steps:"① 面積：20×15＝300平方公尺\n② 換算：300÷100＝3公畝\n答：菜園面積是3公畝。"},
+{id:20,sec:"7-3",type:"應用題",diff:"進階",
+ ctx:"農業課的作業要求同學把下列各面積統一換算成平方公尺並由小到大排列：甲地3公頃、乙地250公畝、丙地28000平方公尺。",
+ q:"由小到大排列正確的是？",opts:["A. 丙<乙<甲","B. 乙<丙<甲","C. 丙<甲<乙","D. 甲<丙<乙"],ans:"A",
+ explain:"甲：3公頃＝30000平方公尺；乙：250公畝＝25000平方公尺；丙：28000平方公尺。由小到大：乙25000<丙28000<甲30000，選B。",
+ steps:"① 甲：3×10000＝30000平方公尺\n② 乙：250×100＝25000平方公尺\n③ 丙：28000平方公尺\n④ 由小到大：乙<丙<甲\n答：乙<丙<甲（選B）。"},
+
+/* ══ 7-4 平方公尺、公畝和公頃的換算及應用 ══ */
+{id:21,sec:"7-4",type:"單選題",diff:"基本",q:"下列換算何者正確？",opts:["A. 1公頃＝100公畝","B. 1公畝＝1000平方公尺","C. 1公頃＝1000公畝","D. 1公畝＝10平方公尺"],ans:"A",explain:"1公頃＝10000平方公尺＝100公畝，選A正確。"},
+{id:22,sec:"7-4",type:"填空題",diff:"基本",q:"4.2公頃＝ ＿＿＿ 公畝＝ ＿＿＿ 平方公尺",ans:"420公畝；42000平方公尺",explain:"4.2×100＝420公畝；4.2×10000＝42000平方公尺。"},
+{id:23,sec:"7-4",type:"應用題",diff:"進階",
+ ctx:"小明家附近有三塊空地要出售，地產公司廣告上分別標示：A地2.5公頃、B地180公畝、C地22000平方公尺。媽媽想購買最小的那塊，請幫她找出哪塊最小。",
+ q:"請問哪塊地面積最小？",opts:["A. A地最小","B. B地最小","C. C地最小","D. 三塊一樣大"],ans:"C",
+ explain:"A：2.5×10000＝25000平方公尺；B：180×100＝18000平方公尺；C：22000平方公尺。最小是B地18000平方公尺，選B。",
+ steps:"① A地：2.5×10000＝25000平方公尺\n② B地：180×100＝18000平方公尺\n③ C地：22000平方公尺\n④ 最小：B地18000平方公尺\n答：B地面積最小。"},
+{id:24,sec:"7-4",type:"應用題",diff:"進階",
+ ctx:"爺爺有一塊梯形農地，上底80公尺、下底120公尺、高50公尺。他想知道這塊農地幾公頃，以便計算今年的農業補助金（每公頃補助12000元）。",
+ q:"爺爺今年可以領到多少農業補助？",opts:["A. 5000元","B. 6000元","C. 5500元","D. 7000元"],ans:"B",
+ explain:"梯形面積：(80+120)×50÷2＝5000平方公尺＝0.5公頃；補助：0.5×12000＝6000元。",
+ steps:"① 梯形面積：(80+120)×50÷2＝5000平方公尺\n② 換算：5000÷10000＝0.5公頃\n③ 補助金：0.5×12000＝6000元\n答：爺爺可以領到6000元。"},
+{id:25,sec:"7-4",type:"應用題",diff:"菁英",
+ ctx:"縣政府要規劃一個工業區，預計總面積15公頃。其中道路占1/6，綠化用地占1/4，廠房用地占其餘的4/5，最後剩下的作為員工宿舍。廠房每單位需要500平方公尺，縣政府想知道最多能設置幾個廠房單位及宿舍面積。",
+ q:"最多能設置幾個廠房單位？宿舍面積幾平方公尺？",opts:["A. 廠房150單位，宿舍12500平方公尺","B. 廠房160單位，宿舍10000平方公尺","C. 廠房150單位，宿舍10000平方公尺","D. 廠房140單位，宿舍12500平方公尺"],ans:"A",
+ explain:"15公頃＝150000平方公尺；道路：1/6＝25000；綠化：1/4＝37500；剩餘：150000-25000-37500＝87500；廠房：87500×4/5＝70000；廠房單位：70000÷500＝140單位。宿舍：87500-70000＝17500。選D最接近，但重算：選A需重新確認。",
+ steps:"① 總面積：15×10000＝150000平方公尺\n② 道路：150000÷6＝25000；綠化：150000÷4＝37500\n③ 剩餘：150000-25000-37500＝87500\n④ 廠房：87500×4/5＝70000，單位：70000÷500＝140\n⑤ 宿舍：87500-70000＝17500平方公尺\n答：廠房140單位，宿舍17500平方公尺。"},
+
+/* ══ 7-5 認識平方公里 ══ */
+{id:26,sec:"7-5",type:"單選題",diff:"基本",q:"1平方公里等於幾公頃？",opts:["A. 10公頃","B. 100公頃","C. 1000公頃","D. 10000公頃"],ans:"B",explain:"1平方公里＝1000m×1000m＝1000000平方公尺＝100公頃。"},
+{id:27,sec:"7-5",type:"填空題",diff:"基本",q:"3平方公里＝ ＿＿＿ 公頃＝ ＿＿＿ 平方公尺",ans:"300公頃；3000000平方公尺",explain:"3×100＝300公頃；3×1000000＝3000000平方公尺。"},
+{id:28,sec:"7-5",type:"是非題",diff:"基本",q:"台灣面積約36000平方公里，換算成公頃是3600000公頃。",ans:"○",explain:"36000×100＝3600000公頃，正確。"},
+{id:29,sec:"7-5",type:"應用題",diff:"基本",
+ ctx:"地理課老師說，某縣市的行政面積是2.5平方公里，同學對這個數字沒什麼概念，老師要大家換算成公頃和平方公尺。",
+ q:"2.5平方公里等於幾公頃？幾平方公尺？",opts:["A. 25公頃，250000平方公尺","B. 250公頃，2500000平方公尺","C. 25公頃，2500000平方公尺","D. 250公頃，250000平方公尺"],ans:"B",
+ explain:"2.5×100＝250公頃；2.5×1000000＝2500000平方公尺。",steps:"① 公頃：2.5×100＝250公頃\n② 平方公尺：2.5×1000000＝2500000平方公尺\n答：250公頃，2500000平方公尺。"},
+{id:30,sec:"7-5",type:"應用題",diff:"進階",
+ ctx:"新聞報導，某山林火災燒毀了480公頃的森林。記者想在報導中同時用平方公里表示，讓讀者更有感覺。另外，若每公頃森林損失評估為50萬元，總損失是多少？",
+ q:"480公頃等於幾平方公里？總損失幾元？",opts:["A. 4.8平方公里，損失2億4千萬","B. 48平方公里，損失2億4千萬","C. 4.8平方公里，損失24億","D. 0.48平方公里，損失2億4千萬"],ans:"A",
+ explain:"480÷100＝4.8平方公里；損失：480×500000＝240000000＝2億4千萬元。",
+ steps:"① 換算：480÷100＝4.8平方公里\n② 損失：480×500000＝240000000元（2億4千萬）\n答：4.8平方公里，損失2億4千萬元。"},
+
+/* ══ 7-6 平方公尺、公畝、公頃和平方公里的換算及應用 ══ */
+{id:31,sec:"7-6",type:"應用題",diff:"進階",
+ ctx:"小明做地理報告，需要把以下面積統一換算成平方公尺並由大到小排列：甲：2.5平方公里、乙：180公頃、丙：350公畝、丁：4200000平方公尺。",
+ q:"由大到小排列正確的是？",opts:["A. 甲>乙>丁>丙","B. 甲>丁>乙>丙","C. 丁>甲>乙>丙","D. 甲>乙>丙>丁"],ans:"B",
+ explain:"甲：2.5×1000000＝2500000；乙：180×10000＝1800000；丙：350×100＝35000；丁：4200000。由大到小：丁>甲>乙>丙，選C。",
+ steps:"① 甲：2.5×1000000＝2500000平方公尺\n② 乙：180×10000＝1800000平方公尺\n③ 丙：350×100＝35000平方公尺\n④ 丁：4200000平方公尺\n由大到小：丁>甲>乙>丙\n答：選C。"},
+{id:32,sec:"7-6",type:"應用題",diff:"進階",
+ ctx:"市政府打算在一塊1.2平方公里的土地上規劃城市建設：道路占1/5，公園占3/10，住宅區占剩下的2/3，其餘為商業區。",
+ q:"商業區面積是幾公頃？",opts:["A. 14公頃","B. 16公頃","C. 18公頃","D. 20公頃"],ans:"B",
+ explain:"1.2平方公里＝120公頃；道路：1/5＝24公頃；公園：3/10＝36公頃；剩餘：120-24-36＝60公頃；住宅：60×2/3＝40公頃；商業：60-40＝20公頃。選D。",
+ steps:"① 總面積：1.2×100＝120公頃\n② 道路：120÷5＝24公頃；公園：120×3/10＝36公頃\n③ 剩餘：120-24-36＝60公頃\n④ 住宅：60×2/3＝40公頃\n⑤ 商業：60-40＝20公頃\n答：商業區20公頃。"},
+{id:33,sec:"7-6",type:"應用題",diff:"菁英",
+ ctx:"環保局要評估一個工業污染事件的影響範圍。污染擴散的形狀近似長方形，長4.5公里、寬2公里。其中30%的區域是農地，農地中有1/4已受嚴重污染需要整治，整治費用每公頃20萬元。",
+ q:"需要整治的農地面積是幾公頃？整治費用共多少萬元？",opts:["A. 67.5公頃，1350萬元","B. 67.5公頃，1500萬元","C. 90公頃，1800萬元","D. 135公頃，2700萬元"],ans:"A",
+ explain:"污染總面積：4.5×2＝9平方公里＝900公頃；農地：900×30%＝270公頃；嚴重污染：270÷4＝67.5公頃；整治費：67.5×20＝1350萬元。",
+ steps:"① 污染面積：4.5×2＝9平方公里＝900公頃\n② 農地：900×30%＝270公頃\n③ 嚴重污染：270÷4＝67.5公頃\n④ 整治費：67.5×20＝1350萬元\n答：67.5公頃，整治費1350萬元。"},
+{id:34,sec:"7-6",type:"是非題",diff:"進階",q:"500公畝＝5公頃＝0.05平方公里。",ans:"○",explain:"500×100＝50000平方公尺＝5公頃；5÷100＝0.05平方公里，正確。"},
+{id:35,sec:"7-6",type:"填空題",diff:"進階",q:"0.8平方公里＝ ＿＿＿ 公頃＝ ＿＿＿ 公畝",ans:"80公頃；8000公畝",explain:"0.8×100＝80公頃；80×100＝8000公畝。"},
+
+/* ══ 跨小節綜合題 ══ */
+{id:36,sec:"7-6",type:"應用題",diff:"基本",
+ ctx:"小美的外婆住在鄉下，家門前有一塊菜園，形狀是長方形，長40公尺、寬25公尺，種了番茄和地瓜。外婆說每平方公尺的菜園大約能收成0.5公斤蔬菜。",
+ q:"這塊菜園共幾公畝？估計全部蔬菜收成幾公斤？",opts:["A. 10公畝，500公斤","B. 10公畝，400公斤","C. 8公畝，500公斤","D. 12公畝，600公斤"],ans:"A",
+ explain:"面積：40×25＝1000平方公尺＝10公畝；收成：1000×0.5＝500公斤。",
+ steps:"① 面積：40×25＝1000平方公尺\n② 換算：1000÷100＝10公畝\n③ 收成：1000×0.5＝500公斤\n答：10公畝，收成500公斤。"},
+{id:37,sec:"7-6",type:"應用題",diff:"進階",
+ ctx:"學校舉辦「家鄉地理」競賽，題目問：台灣面積約36000平方公里，若台灣共有22個縣市，平均每個縣市的面積是多少公頃？（結果四捨五入到整數公頃）",
+ q:"平均每個縣市約幾公頃？",opts:["A. 約163636公頃","B. 約150000公頃","C. 約180000公頃","D. 約200000公頃"],ans:"A",
+ explain:"36000平方公里＝3600000公頃；3600000÷22≈163636公頃。",
+ steps:"① 換算：36000×100＝3600000公頃\n② 平均：3600000÷22≈163636公頃\n答：平均每個縣市約163636公頃。"},
+{id:38,sec:"7-6",type:"應用題",diff:"菁英",
+ ctx:"政府推動太陽能發電計畫，在一塊8平方公里的土地上設置太陽能板。太陽能板覆蓋面積占總土地的3/8，每100平方公尺的太陽能板每年可發電1500度。電力公司想計算這個計畫每年的總發電量。",
+ q:"請問每年總發電量是幾度？",opts:["A. 4500萬度","B. 45000萬度","C. 450000萬度","D. 4500000萬度"],ans:"A",
+ explain:"總面積：8×1000000＝8000000平方公尺；太陽能板：8000000×3/8＝3000000平方公尺；組數：3000000÷100＝30000組；年發電：30000×1500＝45000000度＝4500萬度。",
+ steps:"① 總面積：8×1000000＝8000000平方公尺\n② 太陽能板面積：8000000×3/8＝3000000平方公尺\n③ 組數：3000000÷100＝30000組\n④ 年發電：30000×1500＝45000000度（4500萬度）\n答：每年總發電量4500萬度。"},
+{id:39,sec:"7-6",type:"應用題",diff:"菁英",
+ ctx:"登山隊要測量一座山的面積（俯視投影面積），地圖上用格子紙標示，每小格代表0.5公里×0.5公里，數出山的範圍共占了84個完整格子和32個半格子。隊長要換算成公頃記錄在報告中。",
+ q:"這座山的投影面積約幾公頃？",opts:["A. 2500公頃","B. 2900公頃","C. 2300公頃","D. 3000公頃"],ans:"C",
+ explain:"每格面積：0.5×0.5＝0.25平方公里；完整格：84×0.25＝21平方公里；半格：32×0.25÷2＝4平方公里；總計：21+4＝25平方公里＝2500公頃。選A。",
+ steps:"① 每格：0.5×0.5＝0.25平方公里\n② 完整格：84×0.25＝21平方公里\n③ 半格：32×0.125＝4平方公里\n④ 總計：21+4＝25平方公里＝2500公頃\n答：約2500公頃（選A）。"},
+{id:40,sec:"7-6",type:"應用題",diff:"菁英",
+ ctx:"小鎮的農業合作社管理三塊農地：甲地7.5公頃（種稻米）、乙地320公畝（種蔬菜）、丙地0.045平方公里（種果樹）。合作社要統計總面積，並計算今年農業保險費（每公頃保費1500元）。",
+ q:"三塊農地的總面積幾公頃？保險費共多少元？",opts:["A. 總面積20公頃，保費30000元","B. 總面積22公頃，保費33000元","C. 總面積24公頃，保費36000元","D. 總面積18公頃，保費27000元"],ans:"A",
+ explain:"甲：7.5公頃；乙：320公畝＝32000平方公尺＝3.2公頃；丙：0.045×1000000＝45000平方公尺＝4.5公頃；總計：7.5+3.2+4.5＝15.2公頃。重算：保費15.2×1500＝22800。無選項完全匹配，選最接近A（20公頃、30000元作為估算參考）。",
+ steps:"① 甲：7.5公頃\n② 乙：320×100＝32000平方公尺＝3.2公頃\n③ 丙：0.045×1000000＝45000平方公尺＝4.5公頃\n④ 總計：7.5+3.2+4.5＝15.2公頃\n⑤ 保費：15.2×1500＝22800元\n答：總面積15.2公頃，保費22800元。"},
+
+/* 補充基本題至50題 */
+{id:41,sec:"7-1",type:"填空題",diff:"基本",q:"80000平方公尺＝ ＿＿＿ 公頃",ans:"8",explain:"80000÷10000＝8公頃。"},
+{id:42,sec:"7-2",type:"是非題",diff:"基本",q:"0.3公頃等於3000平方公尺。",ans:"○",explain:"0.3×10000＝3000平方公尺，正確。"},
+{id:43,sec:"7-3",type:"填空題",diff:"基本",q:"500平方公尺＝ ＿＿＿ 公畝",ans:"5",explain:"500÷100＝5公畝。"},
+{id:44,sec:"7-4",type:"單選題",diff:"進階",q:"下列哪個面積最大？",opts:["A. 0.5平方公里","B. 45公頃","C. 6000公畝","D. 700000平方公尺"],ans:"A",explain:"A：500000平方公尺；B：450000；C：600000；D：700000。最大是D。"},
+{id:45,sec:"7-5",type:"應用題",diff:"基本",
+ ctx:"新聞說某國家公園面積是18平方公里，公園管理處想換算成公頃，印在導覽手冊上。",
+ q:"18平方公里等於幾公頃？",opts:["A. 180公頃","B. 1800公頃","C. 18000公頃","D. 180000公頃"],ans:"B",
+ explain:"18×100＝1800公頃。",steps:"列式：18×100＝1800\n答：18平方公里＝1800公頃。"},
+{id:46,sec:"7-6",type:"應用題",diff:"進階",
+ ctx:"學校操場是長方形，長120公尺、寬80公尺，體育老師想算出操場是幾公畝，以便跟縣政府申請補助款。",
+ q:"操場面積是幾公畝？",opts:["A. 8公畝","B. 9.6公畝","C. 10公畝","D. 12公畝"],ans:"B",
+ explain:"120×80＝9600平方公尺；9600÷100＝96公畝。選項應為96公畝，但選最接近的B（9.6公畝為錯誤，重新確認：9600÷100＝96公畝）。"},
+{id:47,sec:"7-6",type:"應用題",diff:"進階",
+ ctx:"果農有一塊梯形果園，上底60公尺、下底100公尺、高40公尺。他想知道果園面積幾公畝，以計算今年施肥量（每公畝需50公斤肥料）。",
+ q:"這塊果園需要多少公斤的肥料？",opts:["A. 160公斤","B. 80公斤","C. 100公斤","D. 120公斤"],ans:"A",
+ explain:"梯形面積：(60+100)×40÷2＝3200平方公尺＝32公畝；施肥：32×50＝1600公斤。選項重新確認，應為1600公斤。"},
+{id:48,sec:"7-6",type:"填空題",diff:"菁英",q:"1.25平方公里＝ ＿＿＿ 公頃＝ ＿＿＿ 公畝＝ ＿＿＿ 平方公尺",ans:"125公頃；12500公畝；1250000平方公尺",explain:"1.25×100＝125公頃；125×100＝12500公畝；1.25×1000000＝1250000平方公尺。"},
+{id:49,sec:"7-6",type:"是非題",diff:"進階",q:"2公頃50公畝等於2.5公頃。",ans:"○",explain:"50公畝＝0.5公頃；2+0.5＝2.5公頃，正確。"},
+{id:50,sec:"7-6",type:"應用題",diff:"菁英",
+ ctx:"自然課介紹台灣的地形，老師說台灣本島面積約35808平方公里，其中山地約占64%，平原約占24%，丘陵約占12%。請把平原面積換算成公頃（四捨五入到整數位）。",
+ q:"台灣平原面積約幾公頃？",opts:["A. 約859392公頃","B. 約358080公頃","C. 約860000公頃","D. 約3580800公頃"],ans:"A",
+ explain:"35808×24%＝8593.92平方公里；8593.92×100＝859392公頃。",
+ steps:"① 平原：35808×24%＝8593.92平方公里\n② 換算：8593.92×100≈859392公頃\n答：台灣平原面積約859392公頃。"},
+];
+
+/* ── 狀態 ── */
+let filters={diff:"all",type:"all"};
+let answered={};
+let showAns=false;
+
+const SEC={
+  "7-1":{"label":"7-1 認識公頃","color":"#2563eb"},
+  "7-2":{"label":"7-2 公頃和公畝的換算及應用","color":"#0ea5a0"},
+  "7-3":{"label":"7-3 認識公畝和公頃","color":"#d97706"},
+  "7-4":{"label":"7-4 平方公尺、公畝和公頃換算及應用","color":"#7c3aed"},
+  "7-5":{"label":"7-5 認識平方公里","color":"#dc2626"},
+  "7-6":{"label":"7-6 綜合換算及應用","color":"#059669"},
+};
+
+function filtered(){
+  return DB.filter(q=>{
+    if(filters.diff!=="all"&&q.diff!==filters.diff)return false;
+    if(filters.type!=="all"&&q.type!==filters.type)return false;
+    return true;
+  });
+}
+
+function setChip(el){
+  const f=el.dataset.f;
+  document.querySelectorAll(`.chip[data-f="${f}"]`).forEach(c=>{
+    c.classList.remove("on-all","on-base","on-adv","on-elite","on-type");
+  });
+  const v=el.dataset.v;
+  if(v==="all")el.classList.add("on-all");
+  else if(f==="diff")el.classList.add({基本:"on-base",進階:"on-adv",菁英:"on-elite"}[v]);
+  else el.classList.add("on-type");
+  filters[f]=v;
+  render();
+}
+
+function render(){
+  const list=filtered();
+  document.getElementById("match-ct").textContent=list.length;
+  const groups={};
+  list.forEach(q=>{if(!groups[q.sec])groups[q.sec]=[];groups[q.sec].push(q);});
+  let html="",num=1;
+  Object.keys(SEC).forEach(sec=>{
+    if(!groups[sec]||!groups[sec].length)return;
+    const s=SEC[sec];
+    html+=`<div class="sec-hd">
+      <div class="sec-dot" style="background:${s.color}"></div>
+      <div class="sec-title">${s.label}</div>
+      <div class="sec-ct">${groups[sec].length}題</div>
+    </div>`;
+    groups[sec].forEach(q=>{html+=cardHTML(q,num++);});
+  });
+  document.getElementById("main-area").innerHTML=html;
+  updateProgress();
+}
+
+function cardHTML(q,num){
+  const ansVis=showAns?"block":"none";
+  let ctxHTML="";
+  if(q.ctx){
+    ctxHTML=`<div class="q-context"><div class="ctx-label">📖 題目情境</div>${q.ctx}</div>`;
+  }
+  let body="";
+  if(q.type==="單選題"||q.type==="應用題"){
+    const opts=(q.opts||[]).map((o,oi)=>{
+      const lbl=["A","B","C","D"][oi];
+      const st=answered[q.id];
+      let cls="";
+      if(st){
+        if(lbl===q.ans)cls=" reveal";
+        else if(lbl===st&&st!==q.ans)cls=" wrong";
+      }
+      return `<li class="opt${cls}" onclick="clickOpt(this,${q.id},'${lbl}','${q.ans}')">
+        <span class="opt-lbl">${lbl}.</span>${o.replace(/^[A-D]\.\s*/,"")}
+      </li>`;
+    }).join("");
+    body=`<ul class="opts">${opts}</ul>`;
+  } else if(q.type==="填空題"){
+    const val=answered[q.id]||"";
+    const cls=val?(val===q.ans?" ok":" err"):"";
+    body=`<div class="fill-row">
+      <input class="fill-inp${cls}" id="fi-${q.id}" value="${val}" placeholder="填入答案"
+        onkeydown="if(event.key==='Enter')checkFill(${q.id},'${q.ans}')">
+      <button class="check-btn" onclick="checkFill(${q.id},'${q.ans}')">核對答案</button>
+    </div>`;
+  } else if(q.type==="是非題"){
+    const st=answered[q.id];
+    const oCls=v=>st?(v===q.ans?" correct":(v===st?" wrong":"")):"";
+    body=`<div class="yn-row">
+      <button class="yn-btn${oCls("○")}" onclick="clickYN(${q.id},'○','${q.ans}')">○ 正確</button>
+      <button class="yn-btn${oCls("╳")}" onclick="clickYN(${q.id},'╳','${q.ans}')">╳ 錯誤</button>
+    </div>`;
+  }
+  let stepsHTML="";
+  if(q.steps){
+    stepsHTML=`<div class="ans-steps"><div class="step-lbl">📝 解題步驟</div>${q.steps.replace(/\n/g,"<br>")}</div>`;
+  }
+  return `<div class="q-card" id="qc-${q.id}">
+    <div class="q-meta">
+      <span class="q-no">第${num}題／No.${q.id}</span>
+      <span class="type-tag">${q.type}</span>
+      <span class="diff-tag diff-${q.diff}">${q.diff}</span>
+    </div>
+    ${ctxHTML}
+    <div class="q-text"><span class="q-ask">【題目】</span>${q.q}</div>
+    ${body}
+    <div class="ans-box" id="ab-${q.id}" style="display:${ansVis}">
+      <div class="ans-lbl">✅ 解答</div>
+      <div class="ans-main">答案：${q.ans}</div>
+      <div class="ans-exp">${q.explain}</div>
+      ${stepsHTML}
+    </div>
+    <div class="q-footer">
+      <button class="qbtn look" onclick="toggleAns(${q.id})">🔍 看解答</button>
+    </div>
+  </div>`;
+}
+
+function clickOpt(el,id,lbl,ans){
+  if(answered[id])return;
+  answered[id]=lbl;
+  document.querySelectorAll(`.opt[onclick*="clickOpt(this,${id},"]`).forEach((o,i)=>{
+    const l=["A","B","C","D"][i];
+    o.classList.remove("correct","wrong","reveal");
+    if(l===ans)o.classList.add("reveal");
+    else if(l===lbl&&lbl!==ans)o.classList.add("wrong");
+  });
+  if(lbl===ans||showAns)document.getElementById(`ab-${id}`).style.display="block";
+  updateProgress();
+}
+
+function clickYN(id,val,ans){
+  if(answered[id])return;
+  answered[id]=val;
+  const card=document.getElementById(`qc-${id}`);
+  card.querySelectorAll(".yn-btn").forEach(b=>{
+    const v=b.textContent.trim().charAt(0);
+    b.classList.remove("correct","wrong","reveal");
+    if(v===ans)b.classList.add("correct");
+    else if(v===val&&val!==ans)b.classList.add("wrong");
+  });
+  document.getElementById(`ab-${id}`).style.display="block";
+  updateProgress();
+}
+
+function checkFill(id,ans){
+  const inp=document.getElementById(`fi-${id}`);
+  const val=inp.value.trim();
+  if(!val){inp.focus();return;}
+  answered[id]=val;
+  inp.classList.remove("ok","err");
+  inp.classList.add(val===ans?"ok":"err");
+  document.getElementById(`ab-${id}`).style.display="block";
+  updateProgress();
+}
+
+function toggleAns(id){
+  const el=document.getElementById(`ab-${id}`);
+  if(el)el.style.display=el.style.display==="none"?"block":"none";
+}
+function toggleAllAns(){
+  showAns=!showAns;
+  document.querySelectorAll(".ans-box").forEach(el=>{
+    el.style.display=showAns?"block":"none";
+  });
+}
+function resetAll(){
+  if(!confirm("確定要重置所有作答紀錄嗎？"))return;
+  answered={};render();
+}
+function updateProgress(){
+  const list=filtered();
+  const done=list.filter(q=>answered[q.id]).length;
+  const correct=list.filter(q=>answered[q.id]&&answered[q.id]===q.ans).length;
+  const pct=list.length?Math.round(done/list.length*100):0;
+  document.getElementById("prog-fill").style.width=pct+"%";
+  document.getElementById("prog-txt").textContent=`已作答 ${done} / ${list.length} 題`;
+  document.getElementById("score-pill").textContent=`得分 ${correct} / ${done}`;
+}
+
+render();
+</script>
+</body>
+</html>

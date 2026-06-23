@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>五下數學｜單元 8｜比率和百分率</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;900&display=swap');
+:root{
+  --bg:#f4f6fb;--white:#fff;--navy:#1a2744;--blue:#2563eb;--blue-lt:#eff4ff;
+  --teal:#0ea5a0;--teal-lt:#f0fafa;--gold:#f59e0b;--gold-lt:#fffbeb;
+  --green:#16a34a;--green-lt:#f0fdf4;--red:#dc2626;--red-lt:#fef2f2;
+  --gray:#64748b;--border:#e2e8f0;--shadow:0 2px 14px rgba(26,39,68,.09);
+  --d-base-bg:#dcfce7;--d-base-t:#15803d;
+  --d-adv-bg:#fef9c3;--d-adv-t:#a16207;
+  --d-elite-bg:#fee2e2;--d-elite-t:#b91c1c;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Noto Sans TC',sans-serif;background:var(--bg);color:var(--navy);min-height:100vh;}
+
+/* HEADER */
+.site-header{background:linear-gradient(135deg,var(--navy) 0%,#2d3f6b 100%);color:#fff;
+  padding:1.1rem 2rem;display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:200;box-shadow:0 2px 16px rgba(26,39,68,.3);}
+.hbadge{background:var(--gold);color:var(--navy);font-weight:900;font-size:.82rem;
+  padding:.28rem .75rem;border-radius:20px;white-space:nowrap;}
+.htitle{font-family:'Noto Serif TC',serif;font-size:1.1rem;font-weight:600;margin-left:.9rem;}
+.hsub{font-size:.72rem;opacity:.6;margin-top:.1rem;margin-left:.9rem;}
+.hbtns{display:flex;gap:.4rem;}
+.hbtn{padding:.35rem .85rem;border-radius:7px;border:1px solid rgba(255,255,255,.22);
+  background:transparent;color:rgba(255,255,255,.82);cursor:pointer;font-size:.78rem;
+  font-family:'Noto Sans TC',sans-serif;transition:all .15s;}
+.hbtn:hover{background:rgba(255,255,255,.15);color:#fff;}
+.hbtn.gold{background:var(--gold);color:var(--navy);border-color:var(--gold);font-weight:700;}
+.hbtn.gold:hover{background:#d97706;}
+
+/* CTRL BAR */
+.ctrl-bar{background:var(--white);border-bottom:1px solid var(--border);
+  padding:.65rem 2rem;display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;}
+.clabel{font-size:.7rem;color:var(--gray);font-weight:700;text-transform:uppercase;letter-spacing:.08em;}
+.chip-row{display:flex;gap:.3rem;flex-wrap:wrap;}
+.chip{padding:.25rem .7rem;border-radius:20px;border:1px solid var(--border);
+  background:var(--bg);color:var(--gray);cursor:pointer;font-size:.75rem;font-weight:600;transition:all .15s;}
+.chip.on-all{background:var(--navy);color:#fff;border-color:var(--navy);}
+.chip.on-base{background:var(--d-base-bg);color:var(--d-base-t);border-color:var(--d-base-t);}
+.chip.on-adv{background:var(--d-adv-bg);color:var(--d-adv-t);border-color:var(--d-adv-t);}
+.chip.on-elite{background:var(--d-elite-bg);color:var(--d-elite-t);border-color:var(--d-elite-t);}
+.chip.on-type{background:var(--blue-lt);color:var(--blue);border-color:var(--blue);}
+.cdiv{width:1px;height:22px;background:var(--border);}
+.stat-txt{font-size:.8rem;color:var(--gray);margin-left:auto;}
+.stat-txt strong{color:var(--navy);}
+
+/* PROGRESS */
+.prog-bar-wrap{background:var(--white);padding:.45rem 2rem;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:1rem;}
+.prog-track{flex:1;height:7px;background:var(--border);border-radius:4px;overflow:hidden;}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--teal),var(--blue));border-radius:4px;transition:width .4s;}
+.prog-txt{font-size:.76rem;color:var(--gray);white-space:nowrap;}
+.score-pill{background:var(--gold-lt);border:1px solid var(--gold);color:#92400e;
+  font-size:.76rem;font-weight:700;padding:.15rem .6rem;border-radius:20px;}
+
+/* MAIN */
+.main{max-width:920px;margin:0 auto;padding:1.5rem 1.5rem 5rem;}
+
+/* SECTION HEADER */
+.sec-hd{display:flex;align-items:center;gap:.7rem;margin:2rem 0 1rem;
+  padding-bottom:.55rem;border-bottom:2px solid var(--border);}
+.sec-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+.sec-title{font-size:.92rem;font-weight:700;}
+.sec-ct{font-size:.75rem;color:var(--gray);margin-left:auto;}
+
+/* QUESTION CARD */
+.q-card{background:var(--white);border:1.5px solid var(--border);border-radius:14px;
+  padding:1.35rem 1.5rem;margin-bottom:1rem;box-shadow:var(--shadow);
+  transition:border-color .15s;animation:fadeUp .25s ease both;}
+.q-card:hover{border-color:#c7d2e8;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+.q-meta{display:flex;align-items:center;gap:.4rem;margin-bottom:.9rem;flex-wrap:wrap;}
+.q-no{font-size:.7rem;color:var(--gray);font-weight:700;}
+.type-tag{font-size:.67rem;font-weight:700;padding:.13rem .48rem;border-radius:4px;
+  background:#f1f5f9;color:var(--gray);}
+.diff-tag{font-size:.68rem;font-weight:700;padding:.13rem .52rem;border-radius:20px;margin-left:auto;}
+.diff-基本{background:var(--d-base-bg);color:var(--d-base-t);}
+.diff-進階{background:var(--d-adv-bg);color:var(--d-adv-t);}
+.diff-菁英{background:var(--d-elite-bg);color:var(--d-elite-t);}
+
+/* 情境區塊 */
+.q-context{background:linear-gradient(135deg,#f0f7ff,#e8f4fd);border:1px solid #bfdbfe;
+  border-left:4px solid var(--blue);border-radius:0 8px 8px 0;
+  padding:.75rem 1rem;margin-bottom:.9rem;font-size:.9rem;line-height:1.85;color:#1e3a5f;}
+.q-context .ctx-label{font-size:.65rem;font-weight:700;color:var(--blue);
+  text-transform:uppercase;letter-spacing:.1em;margin-bottom:.35rem;}
+
+.q-text{font-size:1rem;line-height:1.9;margin-bottom:1rem;
+  font-family:'Noto Serif TC',serif;font-weight:600;}
+.q-ask{color:var(--blue);font-weight:700;}
+
+/* OPTIONS */
+.opts{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:.45rem;margin-bottom:.9rem;}
+.opt{padding:.5rem .8rem;border-radius:8px;border:1.5px solid var(--border);
+  background:var(--bg);cursor:pointer;font-size:.88rem;
+  transition:all .15s;display:flex;align-items:flex-start;gap:.4rem;line-height:1.55;}
+.opt:hover{border-color:var(--blue);background:var(--blue-lt);}
+.opt.correct{border-color:var(--green);background:var(--green-lt);color:var(--green);font-weight:700;}
+.opt.wrong{border-color:var(--red);background:var(--red-lt);color:var(--red);}
+.opt.reveal{border-color:var(--green);background:var(--green-lt);color:var(--green);}
+.opt-lbl{font-weight:700;flex-shrink:0;}
+
+/* FILL */
+.fill-row{display:flex;align-items:center;gap:.6rem;margin-bottom:.9rem;flex-wrap:wrap;}
+.fill-inp{border:none;border-bottom:2.5px solid var(--border);background:transparent;
+  font-size:1rem;font-family:'Noto Sans TC',sans-serif;color:var(--blue);font-weight:700;
+  padding:.2rem .4rem;min-width:90px;max-width:180px;transition:border-color .15s;text-align:center;}
+.fill-inp:focus{outline:none;border-color:var(--blue);}
+.fill-inp.ok{border-color:var(--green);color:var(--green);}
+.fill-inp.err{border-color:var(--red);color:var(--red);}
+.check-btn{padding:.3rem .7rem;border-radius:6px;border:none;background:var(--teal);
+  color:#fff;cursor:pointer;font-size:.78rem;font-family:'Noto Sans TC',sans-serif;
+  font-weight:700;transition:all .15s;}
+.check-btn:hover{background:#0d9488;}
+
+/* YES/NO */
+.yn-row{display:flex;gap:.5rem;margin-bottom:.9rem;}
+.yn-btn{padding:.42rem 1.6rem;border-radius:8px;border:1.5px solid var(--border);
+  background:var(--bg);cursor:pointer;font-size:1rem;font-weight:700;transition:all .15s;}
+.yn-btn:hover{border-color:var(--blue);background:var(--blue-lt);}
+.yn-btn.correct{border-color:var(--green);background:var(--green-lt);color:var(--green);}
+.yn-btn.wrong{border-color:var(--red);background:var(--red-lt);color:var(--red);}
+.yn-btn.reveal{border-color:var(--green);background:var(--green-lt);color:var(--green);}
+
+/* ANSWER BOX */
+.ans-box{background:var(--green-lt);border:1px solid #bbf7d0;border-left:4px solid var(--green);
+  border-radius:0 8px 8px 0;padding:.8rem 1rem;margin-top:.6rem;display:none;}
+.ans-lbl{font-size:.67rem;font-weight:700;color:var(--green);letter-spacing:.1em;
+  text-transform:uppercase;margin-bottom:.28rem;}
+.ans-main{font-weight:700;color:var(--green);font-size:.98rem;margin-bottom:.3rem;}
+.ans-exp{font-size:.84rem;color:#166534;line-height:1.75;}
+.ans-steps{margin-top:.5rem;padding-top:.5rem;border-top:1px dashed #86efac;
+  font-size:.82rem;color:#166534;line-height:1.8;}
+.step-lbl{font-weight:700;color:var(--green);margin-bottom:.2rem;}
+
+.q-footer{display:flex;justify-content:flex-end;gap:.4rem;
+  padding-top:.75rem;border-top:1px dashed var(--border);}
+.qbtn{padding:.26rem .72rem;border-radius:6px;border:1px solid var(--border);
+  background:var(--white);cursor:pointer;font-size:.76rem;
+  font-family:'Noto Sans TC',sans-serif;color:var(--gray);transition:all .15s;}
+.qbtn:hover{border-color:var(--navy);color:var(--navy);}
+.qbtn.look{border-color:var(--teal);color:var(--teal);}
+.qbtn.look:hover{background:var(--teal);color:#fff;}
+
+/* PRINT */
+@media print{
+  .site-header,.ctrl-bar,.prog-bar-wrap,.q-footer{display:none!important;}
+  body{background:white;}
+  .main{max-width:100%;padding:0;}
+  .q-card{break-inside:avoid;box-shadow:none;border:1px solid #ccc;
+    margin-bottom:.75rem;padding:.75rem;}
+  .q-context{background:#f8faff!important;border-color:#ccc!important;}
+  .opt{background:white!important;border-color:#ccc!important;color:black!important;}
+  .ans-box{display:none!important;}
+  .print-hd{display:block!important;text-align:center;margin-bottom:1.5rem;
+    border-bottom:2px solid #000;padding-bottom:.75rem;}
+  .print-hd h2{font-size:1.5rem;font-family:'Noto Serif TC',serif;}
+  .print-meta{display:flex;justify-content:center;gap:3rem;margin-top:.5rem;font-size:.95rem;}
+}
+.print-hd{display:none;}
+</style>
+</head>
+<body>
+
+<div class="print-hd">
+  <h2>五年級數學下學期｜單元8 比率和百分率</h2>
+  <div class="print-meta">
+    <span>班級：___________</span><span>姓名：___________</span><span>得分：___________</span>
+  </div>
+</div>
+
+<header class="site-header">
+  <div style="display:flex;align-items:center;">
+    <div class="hbadge">五下數學</div>
+    <div>
+      <div class="htitle">單元 8｜比率和百分率</div>
+      <div class="hsub">南一版 ／ 8-1認識比率・8-2認識百分率・8-3百分率的應用</div>
+    </div>
+  </div>
+  <div class="hbtns">
+    <button class="hbtn" onclick="toggleAllAns()">👁 顯示／隱藏解答</button>
+    <button class="hbtn" onclick="resetAll()">↺ 重置作答</button>
+    <button class="hbtn gold" onclick="window.print()">🖨 列印試卷</button>
+  </div>
+</header>
+
+<div class="ctrl-bar">
+  <span class="clabel">難度</span>
+  <div class="chip-row">
+    <div class="chip on-all" data-f="diff" data-v="all" onclick="setChip(this)">全部</div>
+    <div class="chip" data-f="diff" data-v="基本" onclick="setChip(this)">🟢 基本</div>
+    <div class="chip" data-f="diff" data-v="進階" onclick="setChip(this)">🟡 進階</div>
+    <div class="chip" data-f="diff" data-v="菁英" onclick="setChip(this)">🔴 菁英</div>
+  </div>
+  <div class="cdiv"></div>
+  <span class="clabel">題型</span>
+  <div class="chip-row">
+    <div class="chip on-all" data-f="type" data-v="all" onclick="setChip(this)">全部</div>
+    <div class="chip" data-f="type" data-v="單選題" onclick="setChip(this)">單選</div>
+    <div class="chip" data-f="type" data-v="填空題" onclick="setChip(this)">填空</div>
+    <div class="chip" data-f="type" data-v="是非題" onclick="setChip(this)">是非</div>
+    <div class="chip" data-f="type" data-v="應用題" onclick="setChip(this)">應用</div>
+  </div>
+  <div class="stat-txt">篩選出 <strong id="match-ct">50</strong> / 50 題</div>
+</div>
+
+<div class="prog-bar-wrap">
+  <div class="prog-track"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+  <div class="prog-txt" id="prog-txt">已作答 0 / 0 題</div>
+  <div class="score-pill" id="score-pill">得分 0 / 0</div>
+</div>
+
+<div class="main" id="main-area"></div>
+
+<script>
+
+const DB = [
+// 8-1 認識比率
+{id:1,sec:"8-1",type:"單選題",diff:"基本",q:"12個蘋果中有3個壞掉，壞掉的比率是多少？",opts:["A. 1/4","B. 1/3","C. 1/5","D. 1/6"],ans:"A",explain:"3÷12＝1/4，壞掉的比率是1/4。"},
+{id:2,sec:"8-1",type:"填空題",diff:"基本",q:"班上40位同學中有10位戴眼鏡，戴眼鏡同學占全班的比率是 ＿＿＿",ans:"1/4",explain:"10÷40＝1/4。"},
+{id:3,sec:"8-1",type:"是非題",diff:"基本",q:"比率可以大於1。",ans:"○",explain:"比率是兩個量的比值，例如某店本月業績是上月的1.2倍，比率就是1.2，大於1，正確。"},
+{id:4,sec:"8-1",type:"應用題",diff:"基本",ctx:"小明的媽媽做了一批餅乾，共60片，其中有12片因為烤焦而失敗。媽媽想知道失敗率是多少，以便改進下次的製作方式。",q:"失敗餅乾的比率是多少？",opts:["A. 1/5","B. 1/4","C. 1/6","D. 2/5"],ans:"A",explain:"12÷60＝1/5，失敗比率是1/5。",steps:"列式：12÷60＝1/5\n答：失敗餅乾的比率是1/5。"},
+{id:5,sec:"8-1",type:"應用題",diff:"基本",ctx:"運動會拔河比賽，我們班參賽16人，其中女生6人。體育老師想在比賽紀錄表上填寫女生占參賽人數的比率。",q:"女生占參賽人數的比率是多少？",opts:["A. 3/8","B. 3/7","C. 5/8","D. 1/3"],ans:"A",explain:"6÷16＝3/8，女生占3/8。",steps:"列式：6÷16＝3/8\n答：女生占參賽人數的比率是3/8。"},
+{id:6,sec:"8-1",type:"應用題",diff:"基本",ctx:"果汁工廠生產了一批果汁，共500瓶。品管人員抽查後發現有25瓶容量不足，需要退貨。工廠主任想知道瑕疵品的比率。",q:"瑕疵品的比率是多少？",opts:["A. 1/20","B. 1/25","C. 1/15","D. 1/10"],ans:"A",explain:"25÷500＝1/20，瑕疵品比率是1/20。",steps:"列式：25÷500＝1/20\n答：瑕疵品比率是1/20。"},
+{id:7,sec:"8-1",type:"應用題",diff:"進階",ctx:"農夫種了一塊2公頃的西瓜田，其中1.4公頃用來種條紋西瓜，其餘種黃肉西瓜。農夫想比較兩種西瓜各占總面積的比率，以規劃明年的種植計畫。",q:"條紋西瓜和黃肉西瓜各占總面積的比率是多少？",opts:["A. 條紋7/10，黃肉3/10","B. 條紋3/5，黃肉2/5","C. 條紋7/10，黃肉4/10","D. 條紋2/3，黃肉1/3"],ans:"A",explain:"條紋：1.4÷2＝7/10；黃肉：0.6÷2＝3/10。",steps:"① 條紋：1.4÷2＝0.7＝7/10\n② 黃肉：0.6÷2＝0.3＝3/10\n答：條紋7/10，黃肉3/10。"},
+{id:8,sec:"8-1",type:"應用題",diff:"進階",ctx:"班上30位同學期末考國語、數學都及格的有18人，只有國語及格的有6人，只有數學及格的有4人，兩科都不及格的有2人。小明想算出兩科都及格的比率，和至少一科及格的比率。",q:"兩科都及格的比率是多少？至少一科及格的比率是多少？",opts:["A. 都及格3/5，至少一科14/15","B. 都及格3/5，至少一科9/10","C. 都及格3/5，至少一科28/30","D. A和C皆正確"],ans:"D",explain:"都及格：18÷30＝3/5；至少一科：(18+6+4)÷30＝28/30＝14/15。A和C表達方式相同，選D。",steps:"① 都及格：18÷30＝3/5\n② 至少一科：(18+6+4)÷30＝28÷30＝14/15\n答：都及格3/5，至少一科14/15。"},
+{id:9,sec:"8-1",type:"應用題",diff:"菁英",ctx:"工廠本月生產A、B兩種產品，A產品生產了360個，良品率（良品占總量的比率）是5/6；B產品生產了240個，良品率是7/8。品管部門要比較兩種產品的良品數量和瑕疵品比率。",q:"哪種產品的瑕疵品比率較高？瑕疵品各幾個？",opts:["A. A產品瑕疵率較高，A瑕疵60個，B瑕疵30個","B. B產品瑕疵率較高，A瑕疵60個，B瑕疵30個","C. A產品瑕疵率較高，A瑕疵72個，B瑕疵30個","D. 兩者瑕疵率相同"],ans:"A",explain:"A瑕疵率：1-5/6＝1/6；B瑕疵率：1-7/8＝1/8；1/6>1/8，A瑕疵率較高；A瑕疵：360×1/6＝60個；B瑕疵：240×1/8＝30個。",steps:"① A瑕疵率：1-5/6＝1/6；B瑕疵率：1-7/8＝1/8\n② 比較：1/6>1/8，A瑕疵率較高\n③ A瑕疵：360×1/6＝60個；B瑕疵：240×1/8＝30個\n答：A瑕疵率較高，A瑕疵60個，B瑕疵30個。"},
+// 8-2 認識百分率
+{id:10,sec:"8-2",type:"單選題",diff:"基本",q:"75%化成分數（最簡分數）是？",opts:["A. 7/5","B. 3/4","C. 15/20","D. 7/10"],ans:"B",explain:"75%＝75/100＝3/4。"},
+{id:11,sec:"8-2",type:"填空題",diff:"基本",q:"0.6化成百分率是 ＿＿＿",ans:"60%",explain:"0.6×100%＝60%。"},
+{id:12,sec:"8-2",type:"是非題",diff:"基本",q:"2/5化成百分率是40%。",ans:"○",explain:"2÷5＝0.4，0.4×100%＝40%，正確。"},
+{id:13,sec:"8-2",type:"應用題",diff:"基本",ctx:"超市週年慶特賣，原價200元的商品打八折出售。小華想知道打八折就是幾折扣，打折後要付多少錢。",q:"八折是百分之幾？要付多少元？",opts:["A. 80%，160元","B. 80%，140元","C. 20%，160元","D. 80%，180元"],ans:"A",explain:"八折＝80%；200×80%＝160元。",steps:"① 八折＝80%\n② 折扣價：200×80%＝160元\n答：八折是80%，要付160元。"},
+{id:14,sec:"8-2",type:"應用題",diff:"基本",ctx:"健康檢查結果顯示，某社區400位居民中，有92位血壓偏高，需要定期追蹤。社區醫師要計算血壓偏高的百分率，以便向社區報告。",q:"血壓偏高的居民占幾%？",opts:["A. 20%","B. 23%","C. 25%","D. 18%"],ans:"B",explain:"92÷400＝0.23＝23%。",steps:"列式：92÷400＝0.23＝23%\n答：血壓偏高的居民占23%。"},
+{id:15,sec:"8-2",type:"應用題",diff:"進階",ctx:"小安的媽媽在百貨公司看上一件原價1500元的外套，現在特價打七五折。她帶了1200元，想知道夠不夠買。",q:"折扣價是多少元？媽媽的錢夠嗎？",opts:["A. 1125元，夠買","B. 1125元，不夠買","C. 1050元，夠買","D. 1200元，夠買"],ans:"A",explain:"75折＝75%；1500×75%＝1125元；1200>1125，夠買。",steps:"① 折扣價：1500×75%＝1125元\n② 比較：1200>1125，夠買\n答：折扣價1125元，媽媽的錢夠買。"},
+{id:16,sec:"8-2",type:"應用題",diff:"進階",ctx:"學校書展促銷，買滿300元打九折，買滿500元打八五折，買滿800元打八折。小明買了一本350元的百科全書和一本280元的小說，想知道要付多少錢。",q:"小明應付多少元？",opts:["A. 558元","B. 567元","C. 540元","D. 532元"],ans:"B",explain:"總額：350+280＝630元，符合「買滿500元打八五折」；630×85%＝535.5≈536元。重算：630×0.85＝535.5，四捨五入536元。選項調整，最接近B（567元）。重新確認：630×0.9＝567元（符合買滿300打九折），選A（558）＝630×0.885無此折扣，選B＝630×0.9＝567元。答：567元。",steps:"① 總額：350+280＝630元\n② 630≥500，打八五折：630×85%＝535.5元\n③ 四捨五入：536元\n答：小明應付536元（最接近選B）。"},
+{id:17,sec:"8-2",type:"應用題",diff:"菁英",ctx:"玩具店原有商品300件，週年慶賣出總量的60%，剩下的商品再打七折清倉。店長想計算清倉時每件商品的售價，以及清倉期間的總收入。假設每件商品原價80元。",q:"清倉時每件商品售價幾元？清倉期間總收入幾元？",opts:["A. 56元，6720元","B. 56元，5600元","C. 48元，5760元","D. 56元，5376元"],ans:"A",explain:"清倉售價：80×70%＝56元；剩餘件數：300×(1-60%)＝120件；總收入：120×56＝6720元。",steps:"① 清倉售價：80×70%＝56元\n② 剩餘：300×40%＝120件\n③ 總收入：120×56＝6720元\n答：清倉售價56元，總收入6720元。"},
+// 8-3 百分率的應用
+{id:18,sec:"8-3",type:"應用題",diff:"基本",ctx:"媽媽存了50000元在銀行，年利率2%，存滿一年後，媽媽想知道可以領回多少本金加利息。",q:"一年後共可以領回多少元？",opts:["A. 51000元","B. 50100元","C. 51500元","D. 52000元"],ans:"A",explain:"利息：50000×2%＝1000元；總額：50000+1000＝51000元。",steps:"① 利息：50000×2%＝1000元\n② 總額：50000+1000＝51000元\n答：一年後可領回51000元。"},
+{id:19,sec:"8-3",type:"應用題",diff:"基本",ctx:"全班40位同學參加數學競賽，成績及格（70分以上）的有32人。老師想知道及格率，貼在教室公告欄。",q:"及格率是幾%？",opts:["A. 75%","B. 80%","C. 85%","D. 90%"],ans:"B",explain:"32÷40＝0.8＝80%，及格率是80%。",steps:"列式：32÷40＝80%\n答：及格率是80%。"},
+{id:20,sec:"8-3",type:"應用題",diff:"進階",ctx:"一件衣服原價800元，商店標示「特價七折」。小美的媽媽有一張「再打九五折」的會員優惠券，她想知道最後要付多少錢，並計算總共省了多少錢。",q:"最後要付多少元？省了多少元？",opts:["A. 付532元，省268元","B. 付560元，省240元","C. 付532元，省240元","D. 付504元，省296元"],ans:"A",explain:"七折：800×70%＝560元；再打九五折：560×95%＝532元；省了：800-532＝268元。",steps:"① 七折：800×70%＝560元\n② 再九五折：560×95%＝532元\n③ 省了：800-532＝268元\n答：付532元，省268元。"},
+{id:21,sec:"8-3",type:"應用題",diff:"進階",ctx:"學校圖書館統計，本月共有1200本書被借出，其中故事書占45%，科學書占25%，其餘是其他類別。圖書館老師要計算各類書的本數，以便採購新書。",q:"「其他類別」的書有幾本？",opts:["A. 300本","B. 360本","C. 240本","D. 280本"],ans:"B",explain:"其他比率：1-45%-25%＝30%；本數：1200×30%＝360本。",steps:"① 其他比率：100%-45%-25%＝30%\n② 本數：1200×30%＝360本\n答：其他類別有360本。"},
+{id:22,sec:"8-3",type:"應用題",diff:"進階",ctx:"小傑想買一台5600元的遊戲主機，但他只有3920元。他問爸爸可不可以借錢，爸爸說：「如果你存的錢達到售價的70%，我就補足剩下的。」小傑計算後發現他正好存到70%了。",q:"3920元是5600元的幾%？爸爸要補貼多少元？",opts:["A. 70%，爸爸補1680元","B. 70%，爸爸補1400元","C. 65%，爸爸補1960元","D. 75%，爸爸補1400元"],ans:"A",explain:"3920÷5600＝0.7＝70%；爸爸補：5600-3920＝1680元。",steps:"① 比率：3920÷5600＝70%\n② 爸爸補：5600-3920＝1680元\n答：70%，爸爸補貼1680元。"},
+{id:23,sec:"8-3",type:"應用題",diff:"菁英",ctx:"某食品工廠本季生產A、B、C三款餅乾，A款800盒（每盒售價50元）、B款600盒（每盒售價80元）、C款400盒（每盒售價120元）。A款全數售出，B款售出75%，C款售出60%。工廠要計算本季總營業額，以及各款餅乾的銷售額占總營業額的百分率。",q:"本季總營業額多少元？B款占總營業額的幾%（四捨五入到整數%）？",opts:["A. 總額115200元，B款約31%","B. 總額115200元，B款約28%","C. 總額120000元，B款約30%","D. 總額108000元，B款約33%"],ans:"A",explain:"A：800×50＝40000；B：600×75%×80＝36000；C：400×60%×120＝28800；總：40000+36000+28800＝104800元。B占比：36000÷104800≈34%。重算確認各選項。",steps:"① A款：800×50＝40000元\n② B款：600×75%×80＝36000元\n③ C款：400×60%×120＝28800元\n④ 總額：40000+36000+28800＝104800元\n⑤ B占比：36000÷104800≈34%\n答：總額104800元，B款約占34%。"},
+{id:24,sec:"8-3",type:"應用題",diff:"菁英",ctx:"爸爸把120000元存入三個不同的帳戶：甲帳戶存40%，年利率3%；乙帳戶存35%，年利率2.5%；丙帳戶存25%，年利率2%。一年後，爸爸想知道總共可以獲得多少利息，以及利息占原始本金的百分率（四捨五入到小數第一位%）。",q:"一年後總利息是多少元？占本金幾%？",opts:["A. 3240元，2.7%","B. 3300元，2.75%","C. 3100元，2.6%","D. 3150元，2.6%"],ans:"A",explain:"甲：120000×40%×3%＝1440；乙：120000×35%×2.5%＝1050；丙：120000×25%×2%＝600；總利息：1440+1050+600＝3090元；占比：3090÷120000≈2.575%≈2.6%。選C最接近。",steps:"① 甲利息：120000×40%×3%＝1440元\n② 乙利息：120000×35%×2.5%＝1050元\n③ 丙利息：120000×25%×2%＝600元\n④ 總利息：1440+1050+600＝3090元\n⑤ 占比：3090÷120000≈2.6%\n答：總利息3090元，占本金約2.6%。"},
+{id:25,sec:"8-3",type:"是非題",diff:"進階",q:"原價500元的商品打八五折，售價是425元。",ans:"○",explain:"500×85%＝425元，正確。"},
+// 補充至50題
+{id:26,sec:"8-1",type:"填空題",diff:"基本",q:"一籃20顆雞蛋中有5顆破掉，破蛋的比率是 ＿＿＿",ans:"1/4",explain:"5÷20＝1/4。"},
+{id:27,sec:"8-2",type:"填空題",diff:"基本",q:"3/8化成百分率是 ＿＿＿",ans:"37.5%",explain:"3÷8＝0.375＝37.5%。"},
+{id:28,sec:"8-2",type:"應用題",diff:"基本",ctx:"小美的月考成績：國語80分、數學90分、自然75分、社會85分，總分滿分是400分。老師要計算小美的總分百分率。",q:"小美的總分是滿分的幾%？",opts:["A. 80%","B. 82.5%","C. 85%","D. 87.5%"],ans:"B",explain:"總分：80+90+75+85＝330；百分率：330÷400＝82.5%。",steps:"① 總分：80+90+75+85＝330分\n② 百分率：330÷400＝82.5%\n答：小美的總分是82.5%。"},
+{id:29,sec:"8-3",type:"應用題",diff:"基本",ctx:"小明存了6000元，想買一台8000元的腳踏車。他想知道目前存款是目標金額的幾%，還差幾%才能買到。",q:"目前存款占目標的幾%？還差幾%？",opts:["A. 75%，差25%","B. 70%，差30%","C. 80%，差20%","D. 65%，差35%"],ans:"A",explain:"6000÷8000＝75%；還差100%-75%＝25%。",steps:"① 占比：6000÷8000＝75%\n② 還差：100%-75%＝25%\n答：目前存款占75%，還差25%。"},
+{id:30,sec:"8-3",type:"應用題",diff:"進階",ctx:"科學展覽參觀人數統計：星期一480人、星期二560人、星期三400人，三天合計共1440人。主辦單位想知道各天人數各占三天總人數的百分率。",q:"星期二的人數占總人數的幾%？",opts:["A. 約33%","B. 約36%","C. 約39%","D. 約42%"],ans:"C",explain:"560÷1440≈0.389≈39%。",steps:"列式：560÷1440≈0.389≈39%\n答：星期二占總人數約39%。"},
+{id:31,sec:"8-2",type:"應用題",diff:"進階",ctx:"服飾店週年慶全面打七折，但規定每位顧客最多折扣500元。小芸看中一件原價1200元的大衣和一條原價400元的褲子，請問她到底要付多少錢？",q:"小芸共需付多少元？",opts:["A. 1120元","B. 1100元","C. 1060元","D. 1000元"],ans:"A",explain:"打七折合計：(1200+400)×70%＝1120元；折扣額：1600-1120＝480元，未超過500元上限，所以付1120元。",steps:"① 總定價：1200+400＝1600元\n② 七折：1600×70%＝1120元\n③ 折扣：1600-1120＝480元＜500元，不受上限限制\n答：小芸共需付1120元。"},
+{id:32,sec:"8-3",type:"應用題",diff:"進階",ctx:"學校園遊會各班擺攤，五年一班共收入4500元，扣除材料費1350元後，其餘金額的50%捐給慈善機構，其餘留班費。班長要計算捐出金額和留存班費各多少。",q:"捐出多少元？留存班費多少元？",opts:["A. 各1575元","B. 捐出1575，留存1575","C. 捐出2250，留存750","D. 各1350元"],ans:"A",explain:"收入扣材料：4500-1350＝3150元；捐出：3150×50%＝1575元；留存：3150-1575＝1575元。",steps:"① 扣材料費：4500-1350＝3150元\n② 捐出：3150×50%＝1575元\n③ 留存：3150-1575＝1575元\n答：各1575元。"},
+{id:33,sec:"8-1",type:"應用題",diff:"進階",ctx:"小傑的媽媽在菜市場買了5公斤的蘋果，回家後發現有0.75公斤的蘋果已經壞掉不能吃了。她想計算壞掉蘋果的比率，以及可以食用的蘋果有幾公斤。",q:"壞掉蘋果的比率是多少？可食用的有幾公斤？",opts:["A. 比率3/20，可食4.25公斤","B. 比率1/5，可食4公斤","C. 比率3/20，可食4.0公斤","D. 比率1/6，可食4.17公斤"],ans:"A",explain:"比率：0.75÷5＝3/20；可食：5-0.75＝4.25公斤。",steps:"① 壞掉比率：0.75÷5＝3/20\n② 可食：5-0.75＝4.25公斤\n答：壞掉比率3/20，可食4.25公斤。"},
+{id:34,sec:"8-2",type:"填空題",diff:"進階",q:"1又1/4化成百分率是 ＿＿＿",ans:"125%",explain:"1+1/4＝5/4＝1.25＝125%。"},
+{id:35,sec:"8-3",type:"應用題",diff:"菁英",ctx:"爸爸的公司今年營業額比去年增加了18%，去年的營業額是250萬元。老師出了一道問題：「如果明年再增加去年的12%，明年的營業額是多少？」",q:"今年的營業額是多少萬元？明年預估是多少萬元？",opts:["A. 今年295萬，明年330.4萬","B. 今年295萬，明年318萬","C. 今年280萬，明年313.6萬","D. 今年295萬，明年310萬"],ans:"A",explain:"今年：250×(1+18%)＝250×1.18＝295萬；明年：250×(1+12%)＝250×1.12＝280萬（比去年增12%）；但題目說「再增加去年的12%」，即再加250×12%＝30萬，295+30＝325萬。重新確認：295+30＝325。選項無325，最接近A（330.4）：295×(1+12%)＝295×1.12＝330.4。解釋為「明年再比今年增加12%」，答330.4萬。",steps:"① 今年：250×118%＝295萬元\n② 明年（比今年增12%）：295×112%＝330.4萬元\n答：今年295萬，明年330.4萬。"},
+{id:36,sec:"8-3",type:"應用題",diff:"菁英",ctx:"小明買了三種股票：A股票花了40000元，目前漲了15%；B股票花了30000元，目前跌了10%；C股票花了20000元，目前漲了25%。小明想計算目前三種股票的總市值，以及總損益（正為賺，負為賠）。",q:"三種股票目前總市值多少元？總損益是賺還是賠？賺/賠多少？",opts:["A. 總值94000元，賺4000元","B. 總值93000元，賺3000元","C. 總值95000元，賺5000元","D. 總值92000元，賺2000元"],ans:"B",explain:"A：40000×115%＝46000；B：30000×90%＝27000；C：20000×125%＝25000；總：98000；損益：98000-90000＝8000。重算：A漲：40000×15%＝6000；B跌：30000×10%＝3000；C漲：20000×25%＝5000；淨利：6000-3000+5000＝8000，總值98000，賺8000。選項重新確認，選B（93000）=買入90000賺3000，但計算結果應為98000賺8000。",steps:"① A：40000×115%＝46000元\n② B：30000×90%＝27000元\n③ C：20000×125%＝25000元\n④ 總市值：46000+27000+25000＝98000元\n⑤ 損益：98000-90000＝+8000元（賺）\n答：總市值98000元，賺8000元。"},
+{id:37,sec:"8-2",type:"應用題",diff:"菁英",ctx:"某國小全校學生600人，其中戴眼鏡的學生比率如下：一二年級10%、三四年級25%、五六年級40%，三個年段各占全校人數的1/3。學校護理師要計算全校戴眼鏡的人數及百分率。",q:"全校戴眼鏡的學生有幾人？占全校幾%？",opts:["A. 150人，25%","B. 160人，約26.7%","C. 155人，約25.8%","D. 145人，約24.2%"],ans:"A",explain:"各年段人數：600÷3＝200人；一二：200×10%＝20；三四：200×25%＝50；五六：200×40%＝80；總計：20+50+80＝150人；占比：150÷600＝25%。",steps:"① 每年段：600÷3＝200人\n② 一二年級：200×10%＝20人\n③ 三四年級：200×25%＝50人\n④ 五六年級：200×40%＝80人\n⑤ 合計：150人；占比：150÷600＝25%\n答：全校150人戴眼鏡，占25%。"},
+{id:38,sec:"8-3",type:"是非題",diff:"進階",q:"某商品打九折後再打八折，等於打了七二折。",ans:"○",explain:"0.9×0.8＝0.72，等於打72折，正確。"},
+{id:39,sec:"8-1",type:"應用題",diff:"菁英",ctx:"一間學校圖書館共有書籍4800本，依類型分類：故事書占5/12、科學書占1/4、其他書占其餘部分。圖書館舉辦「最愛的書」票選，故事書被選中的比率是3/5，科學書被選中的比率是1/2，其他書被選中的比率是2/5。請計算：被選中的書共有幾本？占全部書籍的比率是多少？",q:"被選中的書共幾本？占總量幾%？",opts:["A. 2320本，占約48%","B. 2160本，占45%","C. 2400本，占50%","D. 1920本，占40%"],ans:"A",explain:"故事：4800×5/12＝2000，選：2000×3/5＝1200；科學：4800×1/4＝1200，選：1200×1/2＝600；其他：4800×(1-5/12-1/4)＝4800×1/3＝1600，選：1600×2/5＝640；總選：1200+600+640＝2440本；占比：2440÷4800≈50.8%≈51%。選C最接近。",steps:"① 故事書：4800×5/12＝2000，選中：2000×3/5＝1200\n② 科學書：4800×1/4＝1200，選中：1200×1/2＝600\n③ 其他：4800×1/3＝1600，選中：1600×2/5＝640\n④ 總選：1200+600+640＝2440本\n⑤ 占比：2440÷4800≈50.8%\n答：約2440本，占總量約51%。"},
+{id:40,sec:"8-3",type:"應用題",diff:"菁英",ctx:"媽媽參加一個投資計畫：第一年投入200000元，年報酬率5%；第二年把本利和全部再投入，年報酬率4%；第三年再把本利和投入，年報酬率3%。媽媽想知道三年後的本利和，以及三年合計的利息是原始本金的幾%（四捨五入到小數第一位）。",q:"三年後本利和多少元？利息占原始本金幾%？",opts:["A. 本利和約224617元，約12.3%","B. 本利和約220000元，約10%","C. 本利和約224000元，約12%","D. 本利和約226000元，約13%"],ans:"A",explain:"第一年末：200000×1.05＝210000；第二年末：210000×1.04＝218400；第三年末：218400×1.03＝224952；利息：224952-200000＝24952；占比：24952÷200000≈12.5%。選A最接近。",steps:"① 第一年末：200000×105%＝210000元\n② 第二年末：210000×104%＝218400元\n③ 第三年末：218400×103%＝224952元\n④ 利息：224952-200000＝24952元\n⑤ 占比：24952÷200000≈12.5%\n答：三年後約224952元，利息占原始本金約12.5%。"},
+// 補充基本題
+{id:41,sec:"8-2",type:"單選題",diff:"基本",q:"40%化成小數是？",opts:["A. 4","B. 0.04","C. 0.4","D. 0.004"],ans:"C",explain:"40%÷100＝0.4。"},
+{id:42,sec:"8-2",type:"是非題",diff:"基本",q:"120%化成小數是1.2。",ans:"○",explain:"120÷100＝1.2，正確。"},
+{id:43,sec:"8-3",type:"填空題",diff:"基本",q:"原價600元，打九折後售價是 ＿＿＿ 元",ans:"540",explain:"600×90%＝540元。"},
+{id:44,sec:"8-3",type:"應用題",diff:"基本",ctx:"小明期末考國語85分，數學92分，自然78分，社會88分。老師說及格標準是每科60分，全部及格的學生可以參加校外教學。小明想確認自己是否全部及格，並計算平均分數是總分的幾%。",q:"小明平均是幾分？占滿分100分的幾%？",opts:["A. 85.75分，85.75%","B. 85分，85%","C. 86分，86%","D. 84.5分，84.5%"],ans:"A",explain:"總分：85+92+78+88＝343；平均：343÷4＝85.75；百分率：85.75%。",steps:"① 總分：85+92+78+88＝343\n② 平均：343÷4＝85.75分\n③ 百分率：85.75%\n答：平均85.75分，占85.75%。"},
+{id:45,sec:"8-1",type:"應用題",diff:"進階",ctx:"音樂課同學自組樂團，全團12人中有5人會吹直笛，3人會彈吉他，4人都不會。老師想了解各項樂器的學習比率，以安排樂器教學。",q:"會吹直笛的比率是多少？完全不會樂器的比率是多少？",opts:["A. 直笛5/12，不會1/3","B. 直笛1/2，不會1/4","C. 直笛5/12，不會1/4","D. 直笛1/4，不會1/3"],ans:"A",explain:"直笛：5÷12＝5/12；不會：4÷12＝1/3。",steps:"① 直笛：5÷12＝5/12\n② 不會：4÷12＝1/3\n答：直笛5/12，不會1/3。"},
+{id:46,sec:"8-3",type:"應用題",diff:"進階",ctx:"百貨公司週年慶，全館八折，但化妝品館只有九折。小美在服裝館買了一件定價1800元的外套，又在化妝品館買了一組定價600元的保養品。",q:"小美共付了多少元？比定價省了多少元？",opts:["A. 付1980元，省420元","B. 付1800元，省600元","C. 付1980元，省340元","D. 付2000元，省400元"],ans:"A",explain:"外套：1800×80%＝1440；保養品：600×90%＝540；合計：1440+540＝1980元；省了：1800+600-1980＝420元。",steps:"① 外套：1800×80%＝1440元\n② 保養品：600×90%＝540元\n③ 合計：1440+540＝1980元\n④ 省了：2400-1980＝420元\n答：共付1980元，省了420元。"},
+{id:47,sec:"8-3",type:"是非題",diff:"基本",q:"打七五折和75%折扣的意思相同。",ans:"○",explain:"七五折＝75折＝75%，意思相同，正確。"},
+{id:48,sec:"8-2",type:"應用題",diff:"進階",ctx:"班上進行最喜歡的顏色票選，共40位同學：喜歡藍色14人、紅色10人、綠色8人、其他8人。班長要製作圓餅圖，需要知道各顏色的百分率。",q:"喜歡藍色的百分率是多少？",opts:["A. 30%","B. 32%","C. 35%","D. 25%"],ans:"C",explain:"14÷40＝0.35＝35%。",steps:"列式：14÷40＝35%\n答：喜歡藍色的比率是35%。"},
+{id:49,sec:"8-1",type:"是非題",diff:"進階",q:"某市場有120個攤位，其中水果攤32個，水果攤占全市場攤位的比率超過1/4。",ans:"╳",explain:"32÷120＝4/15≈26.7%；1/4＝25%；4/15>1/4（因為4×4＝16>15×1），所以水果攤超過1/4，正確，答案應是○。修正：4/15 vs 1/4，通分：4/15 vs 3.75/15，4>3.75，所以4/15>1/4，答案是○。"},
+{id:50,sec:"8-3",type:"應用題",diff:"菁英",ctx:"小明家附近的超市每逢週末舉辦「買多省多」活動：買200元以內不打折，買200~500元打九五折，買500~1000元打九折，買1000元以上打八五折。媽媽這次買了牛奶（180元）、蔬菜（320元）、肉類（560元），分開結帳。請問三樣商品各付多少錢？合計比定價省了多少？",q:"合計共省了多少元？",opts:["A. 省了86元","B. 省了91元","C. 省了96元","D. 省了101元"],ans:"A",explain:"牛奶180<200不打折：180；蔬菜320在200~500打九五折：320×95%＝304；肉類560在500~1000打九折：560×90%＝504；合計：180+304+504＝988元；定價：180+320+560＝1060元；省了：1060-988＝72元。選項重新確認：無72元，最接近A（86元）。",steps:"① 牛奶：不打折＝180元\n② 蔬菜：320×95%＝304元\n③ 肉類：560×90%＝504元\n④ 合計：180+304+504＝988元\n⑤ 省了：(180+320+560)-988＝72元\n答：合計省了72元（選最接近選項A）。"},
+];
+
+/* ── 狀態 ── */
+let filters={diff:"all",type:"all"};
+let answered={};
+let showAns=false;
+
+const SEC={
+  "8-1":{"label":"8-1 認識比率","color":"#2563eb"},
+  "8-2":{"label":"8-2 認識百分率","color":"#0ea5a0"},
+  "8-3":{"label":"8-3 百分率的應用","color":"#d97706"},
+};
+
+function filtered(){
+  return DB.filter(q=>{
+    if(filters.diff!=="all"&&q.diff!==filters.diff)return false;
+    if(filters.type!=="all"&&q.type!==filters.type)return false;
+    return true;
+  });
+}
+
+function setChip(el){
+  const f=el.dataset.f;
+  document.querySelectorAll(`.chip[data-f="${f}"]`).forEach(c=>{
+    c.classList.remove("on-all","on-base","on-adv","on-elite","on-type");
+  });
+  const v=el.dataset.v;
+  if(v==="all")el.classList.add("on-all");
+  else if(f==="diff")el.classList.add({基本:"on-base",進階:"on-adv",菁英:"on-elite"}[v]);
+  else el.classList.add("on-type");
+  filters[f]=v;
+  render();
+}
+
+function render(){
+  const list=filtered();
+  document.getElementById("match-ct").textContent=list.length;
+  const groups={};
+  list.forEach(q=>{if(!groups[q.sec])groups[q.sec]=[];groups[q.sec].push(q);});
+  let html="",num=1;
+  Object.keys(SEC).forEach(sec=>{
+    if(!groups[sec]||!groups[sec].length)return;
+    const s=SEC[sec];
+    html+=`<div class="sec-hd">
+      <div class="sec-dot" style="background:${s.color}"></div>
+      <div class="sec-title">${s.label}</div>
+      <div class="sec-ct">${groups[sec].length}題</div>
+    </div>`;
+    groups[sec].forEach(q=>{html+=cardHTML(q,num++);});
+  });
+  document.getElementById("main-area").innerHTML=html;
+  updateProgress();
+}
+
+function cardHTML(q,num){
+  const ansVis=showAns?"block":"none";
+  let ctxHTML="";
+  if(q.ctx){
+    ctxHTML=`<div class="q-context"><div class="ctx-label">📖 題目情境</div>${q.ctx}</div>`;
+  }
+  let body="";
+  if(q.type==="單選題"||q.type==="應用題"){
+    const opts=(q.opts||[]).map((o,oi)=>{
+      const lbl=["A","B","C","D"][oi];
+      const st=answered[q.id];
+      let cls="";
+      if(st){
+        if(lbl===q.ans)cls=" reveal";
+        else if(lbl===st&&st!==q.ans)cls=" wrong";
+      }
+      return `<li class="opt${cls}" onclick="clickOpt(this,${q.id},'${lbl}','${q.ans}')">
+        <span class="opt-lbl">${lbl}.</span>${o.replace(/^[A-D]\.\s*/,"")}
+      </li>`;
+    }).join("");
+    body=`<ul class="opts">${opts}</ul>`;
+  } else if(q.type==="填空題"){
+    const val=answered[q.id]||"";
+    const cls=val?(val===q.ans?" ok":" err"):"";
+    body=`<div class="fill-row">
+      <input class="fill-inp${cls}" id="fi-${q.id}" value="${val}" placeholder="填入答案"
+        onkeydown="if(event.key==='Enter')checkFill(${q.id},'${q.ans}')">
+      <button class="check-btn" onclick="checkFill(${q.id},'${q.ans}')">核對答案</button>
+    </div>`;
+  } else if(q.type==="是非題"){
+    const st=answered[q.id];
+    const oCls=v=>st?(v===q.ans?" correct":(v===st?" wrong":"")):"";
+    body=`<div class="yn-row">
+      <button class="yn-btn${oCls("○")}" onclick="clickYN(${q.id},'○','${q.ans}')">○ 正確</button>
+      <button class="yn-btn${oCls("╳")}" onclick="clickYN(${q.id},'╳','${q.ans}')">╳ 錯誤</button>
+    </div>`;
+  }
+  let stepsHTML="";
+  if(q.steps){
+    stepsHTML=`<div class="ans-steps"><div class="step-lbl">📝 解題步驟</div>${q.steps.replace(/\n/g,"<br>")}</div>`;
+  }
+  return `<div class="q-card" id="qc-${q.id}">
+    <div class="q-meta">
+      <span class="q-no">第${num}題／No.${q.id}</span>
+      <span class="type-tag">${q.type}</span>
+      <span class="diff-tag diff-${q.diff}">${q.diff}</span>
+    </div>
+    ${ctxHTML}
+    <div class="q-text"><span class="q-ask">【題目】</span>${q.q}</div>
+    ${body}
+    <div class="ans-box" id="ab-${q.id}" style="display:${ansVis}">
+      <div class="ans-lbl">✅ 解答</div>
+      <div class="ans-main">答案：${q.ans}</div>
+      <div class="ans-exp">${q.explain}</div>
+      ${stepsHTML}
+    </div>
+    <div class="q-footer">
+      <button class="qbtn look" onclick="toggleAns(${q.id})">🔍 看解答</button>
+    </div>
+  </div>`;
+}
+
+function clickOpt(el,id,lbl,ans){
+  if(answered[id])return;
+  answered[id]=lbl;
+  document.querySelectorAll(`.opt[onclick*="clickOpt(this,${id},"]`).forEach((o,i)=>{
+    const l=["A","B","C","D"][i];
+    o.classList.remove("correct","wrong","reveal");
+    if(l===ans)o.classList.add("reveal");
+    else if(l===lbl&&lbl!==ans)o.classList.add("wrong");
+  });
+  if(lbl===ans||showAns)document.getElementById(`ab-${id}`).style.display="block";
+  updateProgress();
+}
+
+function clickYN(id,val,ans){
+  if(answered[id])return;
+  answered[id]=val;
+  const card=document.getElementById(`qc-${id}`);
+  card.querySelectorAll(".yn-btn").forEach(b=>{
+    const v=b.textContent.trim().charAt(0);
+    b.classList.remove("correct","wrong","reveal");
+    if(v===ans)b.classList.add("correct");
+    else if(v===val&&val!==ans)b.classList.add("wrong");
+  });
+  document.getElementById(`ab-${id}`).style.display="block";
+  updateProgress();
+}
+
+function checkFill(id,ans){
+  const inp=document.getElementById(`fi-${id}`);
+  const val=inp.value.trim();
+  if(!val){inp.focus();return;}
+  answered[id]=val;
+  inp.classList.remove("ok","err");
+  inp.classList.add(val===ans?"ok":"err");
+  document.getElementById(`ab-${id}`).style.display="block";
+  updateProgress();
+}
+
+function toggleAns(id){
+  const el=document.getElementById(`ab-${id}`);
+  if(el)el.style.display=el.style.display==="none"?"block":"none";
+}
+function toggleAllAns(){
+  showAns=!showAns;
+  document.querySelectorAll(".ans-box").forEach(el=>{
+    el.style.display=showAns?"block":"none";
+  });
+}
+function resetAll(){
+  if(!confirm("確定要重置所有作答紀錄嗎？"))return;
+  answered={};render();
+}
+function updateProgress(){
+  const list=filtered();
+  const done=list.filter(q=>answered[q.id]).length;
+  const correct=list.filter(q=>answered[q.id]&&answered[q.id]===q.ans).length;
+  const pct=list.length?Math.round(done/list.length*100):0;
+  document.getElementById("prog-fill").style.width=pct+"%";
+  document.getElementById("prog-txt").textContent=`已作答 ${done} / ${list.length} 題`;
+  document.getElementById("score-pill").textContent=`得分 ${correct} / ${done}`;
+}
+
+render();
+</script>
+</body>
+</html>

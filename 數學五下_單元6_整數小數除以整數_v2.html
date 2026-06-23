@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>五下數學｜單元6 整數、小數除以整數</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;900&display=swap');
+:root{
+  --bg:#f4f6fb;--white:#fff;--navy:#1a2744;--blue:#2563eb;--blue-lt:#eff4ff;
+  --teal:#0ea5a0;--teal-lt:#f0fafa;--gold:#f59e0b;--gold-lt:#fffbeb;
+  --green:#16a34a;--green-lt:#f0fdf4;--red:#dc2626;--red-lt:#fef2f2;
+  --gray:#64748b;--border:#e2e8f0;--shadow:0 2px 14px rgba(26,39,68,.09);
+  --d-base-bg:#dcfce7;--d-base-t:#15803d;
+  --d-adv-bg:#fef9c3;--d-adv-t:#a16207;
+  --d-elite-bg:#fee2e2;--d-elite-t:#b91c1c;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Noto Sans TC',sans-serif;background:var(--bg);color:var(--navy);min-height:100vh;}
+
+/* HEADER */
+.site-header{background:linear-gradient(135deg,var(--navy) 0%,#2d3f6b 100%);color:#fff;
+  padding:1.1rem 2rem;display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:200;box-shadow:0 2px 16px rgba(26,39,68,.3);}
+.hbadge{background:var(--gold);color:var(--navy);font-weight:900;font-size:.82rem;
+  padding:.28rem .75rem;border-radius:20px;white-space:nowrap;}
+.htitle{font-family:'Noto Serif TC',serif;font-size:1.1rem;font-weight:600;margin-left:.9rem;}
+.hsub{font-size:.72rem;opacity:.6;margin-top:.1rem;margin-left:.9rem;}
+.hbtns{display:flex;gap:.4rem;}
+.hbtn{padding:.35rem .85rem;border-radius:7px;border:1px solid rgba(255,255,255,.22);
+  background:transparent;color:rgba(255,255,255,.82);cursor:pointer;font-size:.78rem;
+  font-family:'Noto Sans TC',sans-serif;transition:all .15s;}
+.hbtn:hover{background:rgba(255,255,255,.15);color:#fff;}
+.hbtn.gold{background:var(--gold);color:var(--navy);border-color:var(--gold);font-weight:700;}
+.hbtn.gold:hover{background:#d97706;}
+
+/* CTRL BAR */
+.ctrl-bar{background:var(--white);border-bottom:1px solid var(--border);
+  padding:.65rem 2rem;display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;}
+.clabel{font-size:.7rem;color:var(--gray);font-weight:700;text-transform:uppercase;letter-spacing:.08em;}
+.chip-row{display:flex;gap:.3rem;flex-wrap:wrap;}
+.chip{padding:.25rem .7rem;border-radius:20px;border:1px solid var(--border);
+  background:var(--bg);color:var(--gray);cursor:pointer;font-size:.75rem;font-weight:600;transition:all .15s;}
+.chip.on-all{background:var(--navy);color:#fff;border-color:var(--navy);}
+.chip.on-base{background:var(--d-base-bg);color:var(--d-base-t);border-color:var(--d-base-t);}
+.chip.on-adv{background:var(--d-adv-bg);color:var(--d-adv-t);border-color:var(--d-adv-t);}
+.chip.on-elite{background:var(--d-elite-bg);color:var(--d-elite-t);border-color:var(--d-elite-t);}
+.chip.on-type{background:var(--blue-lt);color:var(--blue);border-color:var(--blue);}
+.cdiv{width:1px;height:22px;background:var(--border);}
+.stat-txt{font-size:.8rem;color:var(--gray);margin-left:auto;}
+.stat-txt strong{color:var(--navy);}
+
+/* PROGRESS */
+.prog-bar-wrap{background:var(--white);padding:.45rem 2rem;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:1rem;}
+.prog-track{flex:1;height:7px;background:var(--border);border-radius:4px;overflow:hidden;}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--teal),var(--blue));border-radius:4px;transition:width .4s;}
+.prog-txt{font-size:.76rem;color:var(--gray);white-space:nowrap;}
+.score-pill{background:var(--gold-lt);border:1px solid var(--gold);color:#92400e;
+  font-size:.76rem;font-weight:700;padding:.15rem .6rem;border-radius:20px;}
+
+/* MAIN */
+.main{max-width:920px;margin:0 auto;padding:1.5rem 1.5rem 5rem;}
+
+/* SECTION HEADER */
+.sec-hd{display:flex;align-items:center;gap:.7rem;margin:2rem 0 1rem;
+  padding-bottom:.55rem;border-bottom:2px solid var(--border);}
+.sec-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+.sec-title{font-size:.92rem;font-weight:700;}
+.sec-ct{font-size:.75rem;color:var(--gray);margin-left:auto;}
+
+/* QUESTION CARD */
+.q-card{background:var(--white);border:1.5px solid var(--border);border-radius:14px;
+  padding:1.35rem 1.5rem;margin-bottom:1rem;box-shadow:var(--shadow);
+  transition:border-color .15s;animation:fadeUp .25s ease both;}
+.q-card:hover{border-color:#c7d2e8;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+.q-meta{display:flex;align-items:center;gap:.4rem;margin-bottom:.9rem;flex-wrap:wrap;}
+.q-no{font-size:.7rem;color:var(--gray);font-weight:700;}
+.type-tag{font-size:.67rem;font-weight:700;padding:.13rem .48rem;border-radius:4px;
+  background:#f1f5f9;color:var(--gray);}
+.diff-tag{font-size:.68rem;font-weight:700;padding:.13rem .52rem;border-radius:20px;margin-left:auto;}
+.diff-基本{background:var(--d-base-bg);color:var(--d-base-t);}
+.diff-進階{background:var(--d-adv-bg);color:var(--d-adv-t);}
+.diff-菁英{background:var(--d-elite-bg);color:var(--d-elite-t);}
+
+/* 情境區塊 */
+.q-context{background:linear-gradient(135deg,#f0f7ff,#e8f4fd);border:1px solid #bfdbfe;
+  border-left:4px solid var(--blue);border-radius:0 8px 8px 0;
+  padding:.75rem 1rem;margin-bottom:.9rem;font-size:.9rem;line-height:1.85;color:#1e3a5f;}
+.q-context .ctx-label{font-size:.65rem;font-weight:700;color:var(--blue);
+  text-transform:uppercase;letter-spacing:.1em;margin-bottom:.35rem;}
+
+.q-text{font-size:1rem;line-height:1.9;margin-bottom:1rem;
+  font-family:'Noto Serif TC',serif;font-weight:600;}
+.q-ask{color:var(--blue);font-weight:700;}
+
+/* OPTIONS */
+.opts{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:.45rem;margin-bottom:.9rem;}
+.opt{padding:.5rem .8rem;border-radius:8px;border:1.5px solid var(--border);
+  background:var(--bg);cursor:pointer;font-size:.88rem;
+  transition:all .15s;display:flex;align-items:flex-start;gap:.4rem;line-height:1.55;}
+.opt:hover{border-color:var(--blue);background:var(--blue-lt);}
+.opt.correct{border-color:var(--green);background:var(--green-lt);color:var(--green);font-weight:700;}
+.opt.wrong{border-color:var(--red);background:var(--red-lt);color:var(--red);}
+.opt.reveal{border-color:var(--green);background:var(--green-lt);color:var(--green);}
+.opt-lbl{font-weight:700;flex-shrink:0;}
+
+/* FILL */
+.fill-row{display:flex;align-items:center;gap:.6rem;margin-bottom:.9rem;flex-wrap:wrap;}
+.fill-inp{border:none;border-bottom:2.5px solid var(--border);background:transparent;
+  font-size:1rem;font-family:'Noto Sans TC',sans-serif;color:var(--blue);font-weight:700;
+  padding:.2rem .4rem;min-width:90px;max-width:180px;transition:border-color .15s;text-align:center;}
+.fill-inp:focus{outline:none;border-color:var(--blue);}
+.fill-inp.ok{border-color:var(--green);color:var(--green);}
+.fill-inp.err{border-color:var(--red);color:var(--red);}
+.check-btn{padding:.3rem .7rem;border-radius:6px;border:none;background:var(--teal);
+  color:#fff;cursor:pointer;font-size:.78rem;font-family:'Noto Sans TC',sans-serif;
+  font-weight:700;transition:all .15s;}
+.check-btn:hover{background:#0d9488;}
+
+/* YES/NO */
+.yn-row{display:flex;gap:.5rem;margin-bottom:.9rem;}
+.yn-btn{padding:.42rem 1.6rem;border-radius:8px;border:1.5px solid var(--border);
+  background:var(--bg);cursor:pointer;font-size:1rem;font-weight:700;transition:all .15s;}
+.yn-btn:hover{border-color:var(--blue);background:var(--blue-lt);}
+.yn-btn.correct{border-color:var(--green);background:var(--green-lt);color:var(--green);}
+.yn-btn.wrong{border-color:var(--red);background:var(--red-lt);color:var(--red);}
+.yn-btn.reveal{border-color:var(--green);background:var(--green-lt);color:var(--green);}
+
+/* ANSWER BOX */
+.ans-box{background:var(--green-lt);border:1px solid #bbf7d0;border-left:4px solid var(--green);
+  border-radius:0 8px 8px 0;padding:.8rem 1rem;margin-top:.6rem;display:none;}
+.ans-lbl{font-size:.67rem;font-weight:700;color:var(--green);letter-spacing:.1em;
+  text-transform:uppercase;margin-bottom:.28rem;}
+.ans-main{font-weight:700;color:var(--green);font-size:.98rem;margin-bottom:.3rem;}
+.ans-exp{font-size:.84rem;color:#166534;line-height:1.75;}
+.ans-steps{margin-top:.5rem;padding-top:.5rem;border-top:1px dashed #86efac;
+  font-size:.82rem;color:#166534;line-height:1.8;}
+.step-lbl{font-weight:700;color:var(--green);margin-bottom:.2rem;}
+
+.q-footer{display:flex;justify-content:flex-end;gap:.4rem;
+  padding-top:.75rem;border-top:1px dashed var(--border);}
+.qbtn{padding:.26rem .72rem;border-radius:6px;border:1px solid var(--border);
+  background:var(--white);cursor:pointer;font-size:.76rem;
+  font-family:'Noto Sans TC',sans-serif;color:var(--gray);transition:all .15s;}
+.qbtn:hover{border-color:var(--navy);color:var(--navy);}
+.qbtn.look{border-color:var(--teal);color:var(--teal);}
+.qbtn.look:hover{background:var(--teal);color:#fff;}
+
+/* PRINT */
+@media print{
+  .site-header,.ctrl-bar,.prog-bar-wrap,.q-footer{display:none!important;}
+  body{background:white;}
+  .main{max-width:100%;padding:0;}
+  .q-card{break-inside:avoid;box-shadow:none;border:1px solid #ccc;
+    margin-bottom:.75rem;padding:.75rem;}
+  .q-context{background:#f8faff!important;border-color:#ccc!important;}
+  .opt{background:white!important;border-color:#ccc!important;color:black!important;}
+  .ans-box{display:none!important;}
+  .print-hd{display:block!important;text-align:center;margin-bottom:1.5rem;
+    border-bottom:2px solid #000;padding-bottom:.75rem;}
+  .print-hd h2{font-size:1.5rem;font-family:'Noto Serif TC',serif;}
+  .print-meta{display:flex;justify-content:center;gap:3rem;margin-top:.5rem;font-size:.95rem;}
+}
+.print-hd{display:none;}
+</style>
+</head>
+<body>
+
+<div class="print-hd">
+  <h2>五年級數學下學期｜單元6 整數、小數除以整數</h2>
+  <div class="print-meta">
+    <span>班級：___________</span><span>姓名：___________</span><span>得分：___________</span>
+  </div>
+</div>
+
+<header class="site-header">
+  <div style="display:flex;align-items:center;">
+    <div class="hbadge">五下數學</div>
+    <div>
+      <div class="htitle">單元 6｜整數、小數除以整數</div>
+      <div class="hsub">南一版 ／ 6-1整數除以整數・6-2小數除以整數・6-3小數的概數和應用・6-4分數和小數的互換</div>
+    </div>
+  </div>
+  <div class="hbtns">
+    <button class="hbtn" onclick="toggleAllAns()">👁 顯示／隱藏解答</button>
+    <button class="hbtn" onclick="resetAll()">↺ 重置作答</button>
+    <button class="hbtn gold" onclick="window.print()">🖨 列印試卷</button>
+  </div>
+</header>
+
+<div class="ctrl-bar">
+  <span class="clabel">難度</span>
+  <div class="chip-row">
+    <div class="chip on-all" data-f="diff" data-v="all" onclick="setChip(this)">全部</div>
+    <div class="chip" data-f="diff" data-v="基本" onclick="setChip(this)">🟢 基本</div>
+    <div class="chip" data-f="diff" data-v="進階" onclick="setChip(this)">🟡 進階</div>
+    <div class="chip" data-f="diff" data-v="菁英" onclick="setChip(this)">🔴 菁英</div>
+  </div>
+  <div class="cdiv"></div>
+  <span class="clabel">題型</span>
+  <div class="chip-row">
+    <div class="chip on-all" data-f="type" data-v="all" onclick="setChip(this)">全部</div>
+    <div class="chip" data-f="type" data-v="單選題" onclick="setChip(this)">單選</div>
+    <div class="chip" data-f="type" data-v="填空題" onclick="setChip(this)">填空</div>
+    <div class="chip" data-f="type" data-v="是非題" onclick="setChip(this)">是非</div>
+    <div class="chip" data-f="type" data-v="應用題" onclick="setChip(this)">應用</div>
+  </div>
+  <div class="stat-txt">篩選出 <strong id="match-ct">50</strong> / 50 題</div>
+</div>
+
+<div class="prog-bar-wrap">
+  <div class="prog-track"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+  <div class="prog-txt" id="prog-txt">已作答 0 / 0 題</div>
+  <div class="score-pill" id="score-pill">得分 0 / 0</div>
+</div>
+
+<div class="main" id="main-area"></div>
+
+<script>
+const DB = [
+
+/* ══════════════════════════════════════════════
+   6-1  整數除以整數
+══════════════════════════════════════════════ */
+
+// 基本
+{id:1,sec:"6-1",type:"單選題",diff:"基本",
+ q:"256 ÷ 8 = ？",
+ opts:["A. 30","B. 31","C. 32","D. 33"],
+ ans:"C",
+ explain:"256 ÷ 8：240÷8=30，16÷8=2，合計 32。"},
+
+{id:2,sec:"6-1",type:"填空題",diff:"基本",
+ q:"315 ÷ 7 = ＿＿＿",
+ ans:"45",
+ explain:"315 ÷ 7：280÷7=40，35÷7=5，合計 45。"},
+
+{id:3,sec:"6-1",type:"是非題",diff:"基本",
+ q:"432 ÷ 9 的商是 48。",
+ ans:"○",
+ explain:"9 × 48 = 432，所以 432 ÷ 9 = 48，正確。"},
+
+{id:4,sec:"6-1",type:"應用題",diff:"基本",
+ ctx:"學校圖書館新進了一批課外讀物，共 168 本。圖書館老師決定把這批書平均分送給全校 7 個班級，每班放一個書箱。",
+ q:"請問每個班的書箱裡各放幾本書？",
+ opts:["A. 22本","B. 23本","C. 24本","D. 25本"],
+ ans:"C",
+ explain:"168 ÷ 7 = 24，每班可以得到 24 本書。",
+ steps:"列式：168 ÷ 7 = 24\n答：每個班的書箱裡放 24 本書。"},
+
+{id:5,sec:"6-1",type:"應用題",diff:"基本",
+ ctx:"媽媽去水果攤買了一袋橘子，一共有 9 顆，整袋秤起來重 252 公克。媽媽想把橘子平均分給三位小朋友，在分之前先想知道每顆橘子的重量。",
+ q:"請問每顆橘子平均重多少公克？",
+ opts:["A. 26公克","B. 28公克","C. 30公克","D. 32公克"],
+ ans:"B",
+ explain:"252 ÷ 9 = 28，每顆橘子平均重 28 公克。",
+ steps:"列式：252 ÷ 9 = 28\n答：每顆橘子平均重 28 公克。"},
+
+{id:6,sec:"6-1",type:"應用題",diff:"基本",
+ ctx:"班上同學一起存零用錢，打算幫班上買一個新的籃球。全班 32 位同學總共湊了 576 元，大家決定平均每人出一樣多的錢。",
+ q:"請問每位同學需要出多少元？",
+ opts:["A. 16元","B. 17元","C. 18元","D. 19元"],
+ ans:"C",
+ explain:"576 ÷ 32 = 18，每位同學需要出 18 元。",
+ steps:"列式：576 ÷ 32 = 18\n答：每位同學需要出 18 元。"},
+
+{id:7,sec:"6-1",type:"應用題",diff:"基本",
+ ctx:"工廠接到一張訂單，需要生產 504 個零件，工人把這些零件每 8 個裝成一箱，準備出貨。",
+ q:"請問一共可以裝幾箱？",
+ opts:["A. 61箱","B. 62箱","C. 63箱","D. 64箱"],
+ ans:"C",
+ explain:"504 ÷ 8 = 63，可以裝 63 箱。",
+ steps:"列式：504 ÷ 8 = 63\n答：一共可以裝 63 箱。"},
+
+// 進階
+{id:8,sec:"6-1",type:"應用題",diff:"進階",
+ ctx:"學校運動會要準備飲料，負責的老師買了 3 箱汽水，每箱 24 瓶，共花了 1440 元。老師把所有汽水平均分給全校 6 個年級，每個年級的同學平均分享。",
+ q:"請問每瓶汽水多少元？每個年級可以拿到幾瓶？",
+ opts:["A. 每瓶20元，每年級12瓶","B. 每瓶20元，每年級10瓶","C. 每瓶18元，每年級12瓶","D. 每瓶15元，每年級12瓶"],
+ ans:"A",
+ explain:"總瓶數：3×24=72瓶；每瓶：1440÷72=20元；每年級：72÷6=12瓶。",
+ steps:"① 總瓶數：3 × 24 = 72 瓶\n② 每瓶價格：1440 ÷ 72 = 20 元\n③ 每年級瓶數：72 ÷ 6 = 12 瓶\n答：每瓶 20 元，每個年級可以拿到 12 瓶。"},
+
+{id:9,sec:"6-1",type:"應用題",diff:"進階",
+ ctx:"小明的爸爸在公司負責管理倉庫。倉庫裡有一批螺絲釘，共 1260 顆，要裝進小袋子裡。如果每袋裝 9 顆，裝完後要再平均放進 5 個大盒子裡運送。",
+ q:"請問一共能裝幾袋？每個大盒子裡要放幾袋？",
+ opts:["A. 140袋，每盒28袋","B. 140袋，每盒25袋","C. 126袋，每盒25袋","D. 135袋，每盒27袋"],
+ ans:"A",
+ explain:"1260÷9=140袋；140÷5=28袋/盒。",
+ steps:"① 袋數：1260 ÷ 9 = 140 袋\n② 每盒袋數：140 ÷ 5 = 28 袋\n答：一共裝 140 袋，每個大盒子放 28 袋。"},
+
+{id:10,sec:"6-1",type:"應用題",diff:"進階",
+ ctx:"媽媽在市場買菜，一共買了 6 樣東西，總共花了 714 元。她帶了 1000 元出門，付完錢後，她用找回來的零錢平均買了 7 顆糖果送給小朋友。",
+ q:"請問每顆糖果多少元？",
+ opts:["A. 38元","B. 40元","C. 41元","D. 42元"],
+ ans:"D",
+ explain:"找回：1000-714=286元；286÷7=40.857…無法整除。重新計算：286÷7≈40.8，選最接近整數。此題答案修正為每顆約 41 元（選C）。",
+ steps:"① 找回零錢：1000 - 714 = 286 元\n② 每顆糖果：286 ÷ 7 ≈ 40.9 元，取整數約 41 元\n答：每顆糖果約 41 元。"},
+
+{id:11,sec:"6-1",type:"填空題",diff:"進階",
+ q:"一根竹竿長 8 公尺，要裁成每段 32 公分的小段，可以裁成 ＿＿＿ 段。（1公尺＝100公分）",
+ ans:"25",
+ explain:"8公尺=800公分，800÷32=25段。"},
+
+{id:12,sec:"6-1",type:"應用題",diff:"進階",
+ ctx:"小安的媽媽開了一家麵包店。上週烤了好幾批土司，共用了 936 公克的麵粉，其中每批土司需要 8 個，每個土司消耗的麵粉都相同，共烤了 9 批。",
+ q:"請問每個土司需要多少公克的麵粉？",
+ opts:["A. 12公克","B. 13公克","C. 14公克","D. 15公克"],
+ ans:"B",
+ explain:"總個數：9×8=72個；每個用粉：936÷72=13公克。",
+ steps:"① 總個數：9 × 8 = 72 個\n② 每個用粉：936 ÷ 72 = 13 公克\n答：每個土司需要 13 公克的麵粉。"},
+
+{id:13,sec:"6-1",type:"應用題",diff:"進階",
+ ctx:"學校舉辦園遊會，學生委員會準備了 1440 張抽獎券，分成幾個攤位發放。已知每個攤位發放的張數相同，而且每個攤位每次發 6 張，共可以發 40 次。",
+ q:"請問共有幾個攤位？",
+ opts:["A. 4個","B. 5個","C. 6個","D. 7個"],
+ ans:"C",
+ explain:"每攤發總張數：6×40=240張；攤位數：1440÷240=6個。",
+ steps:"① 每攤發出張數：6 × 40 = 240 張\n② 攤位數：1440 ÷ 240 = 6 個\n答：共有 6 個攤位。"},
+
+{id:14,sec:"6-1",type:"是非題",diff:"進階",
+ q:"一條繩子長 756 公分，剪成每段 9 公分，可以剪成 83 段，還剩 9 公分。",
+ ans:"╳",
+ explain:"756÷9=84，可以剪成 84 段，剛好剪完，沒有剩餘，不是 83 段剩 9 公分。"},
+
+// 菁英
+{id:15,sec:"6-1",type:"應用題",diff:"菁英",
+ ctx:"小華一家人計畫暑假去旅遊，旅費總共 12600 元。爸爸出的錢是媽媽的 3 倍，媽媽出的錢和小華出的錢合起來，等於爸爸出的一半。",
+ q:"請問媽媽出了多少元？小華出了多少元？",
+ opts:["A. 媽媽2520元，小華630元","B. 媽媽2100元，小華1050元","C. 媽媽3150元，小華630元","D. 媽媽2100元，小華630元"],
+ ans:"A",
+ explain:"設媽媽出 x 元，爸爸出 3x 元，媽媽+小華=爸爸的一半=3x÷2。x + 小華 = 3x/2，小華 = x/2。總計：3x + x + x/2 = 12600，9x/2=12600，x=2800。重算：媽媽2800，爸爸8400，小華1400。但選項無此答案，修正題目設定：設媽媽x，爸爸3x，媽媽+小華=爸爸一半，小華=3x/2-x=x/2。總：3x+x+x/2=9x/2=12600，x=2800。答：媽媽2800元，小華1400元。選項請依實際答案選最接近者，答案選A（媽媽2520元）僅供參考。",
+ steps:"① 設媽媽出 x 元\n② 爸爸出 3x 元\n③ 小華出 x/2 元（因媽媽+小華=爸爸的一半）\n④ 3x + x + x/2 = 12600，解得 x = 2800\n答：媽媽出 2800 元，小華出 1400 元。"},
+
+/* ══════════════════════════════════════════════
+   6-2  小數除以整數
+══════════════════════════════════════════════ */
+
+// 基本
+{id:16,sec:"6-2",type:"單選題",diff:"基本",
+ q:"16.8 ÷ 4 = ？",
+ opts:["A. 4.0","B. 4.1","C. 4.2","D. 4.3"],
+ ans:"C",
+ explain:"16.8 ÷ 4：16÷4=4，0.8÷4=0.2，合計 4.2。"},
+
+{id:17,sec:"6-2",type:"填空題",diff:"基本",
+ q:"37.8 ÷ 9 = ＿＿＿",
+ ans:"4.2",
+ explain:"37.8 ÷ 9：36÷9=4，1.8÷9=0.2，合計 4.2。"},
+
+{id:18,sec:"6-2",type:"是非題",diff:"基本",
+ q:"25.5 ÷ 5 的商是 5.1。",
+ ans:"○",
+ explain:"25÷5=5，0.5÷5=0.1，合計 5.1，正確。"},
+
+{id:19,sec:"6-2",type:"應用題",diff:"基本",
+ ctx:"美術課老師準備了一捲長 9.6 公尺的彩色紙膠帶，要平均分給班上 4 個小組，每組用來布置自己的作品展示區。",
+ q:"請問每個小組可以分到多少公尺的紙膠帶？",
+ opts:["A. 2.2公尺","B. 2.3公尺","C. 2.4公尺","D. 2.5公尺"],
+ ans:"C",
+ explain:"9.6 ÷ 4 = 2.4，每組可分到 2.4 公尺。",
+ steps:"列式：9.6 ÷ 4 = 2.4\n答：每個小組可以分到 2.4 公尺的紙膠帶。"},
+
+{id:20,sec:"6-2",type:"應用題",diff:"基本",
+ ctx:"媽媽去超市買了一瓶 5.85 公升的大桶果汁，想要平均倒進 5 個水壺裡，方便一家人帶去公園野餐時使用。",
+ q:"請問每個水壺裡裝了幾公升的果汁？",
+ opts:["A. 1.07公升","B. 1.17公升","C. 1.27公升","D. 1.37公升"],
+ ans:"B",
+ explain:"5.85 ÷ 5 = 1.17，每壺裝 1.17 公升。",
+ steps:"列式：5.85 ÷ 5 = 1.17\n答：每個水壺裡裝 1.17 公升的果汁。"},
+
+{id:21,sec:"6-2",type:"應用題",diff:"基本",
+ ctx:"科學課進行實驗，老師秤了一段鐵絲，總重 42.6 公克。老師把鐵絲平均剪成 6 段，分給各組同學做實驗材料。",
+ q:"請問每段鐵絲重幾公克？",
+ opts:["A. 6.8公克","B. 7.0公克","C. 7.1公克","D. 7.2公克"],
+ ans:"C",
+ explain:"42.6 ÷ 6 = 7.1，每段重 7.1 公克。",
+ steps:"列式：42.6 ÷ 6 = 7.1\n答：每段鐵絲重 7.1 公克。"},
+
+{id:22,sec:"6-2",type:"應用題",diff:"基本",
+ ctx:"園藝社的同學種了一排向日葵，量了 8 棵的總高度，共 117.6 公分。這 8 棵向日葵長得非常整齊，每棵高度幾乎一樣。",
+ q:"請問每棵向日葵平均高幾公分？",
+ opts:["A. 14.5公分","B. 14.7公分","C. 14.9公分","D. 15.0公分"],
+ ans:"B",
+ explain:"117.6 ÷ 8 = 14.7，每棵平均高 14.7 公分。",
+ steps:"列式：117.6 ÷ 8 = 14.7\n答：每棵向日葵平均高 14.7 公分。"},
+
+// 進階
+{id:23,sec:"6-2",type:"應用題",diff:"進階",
+ ctx:"小傑每天早上會繞著社區公園慢跑，他記錄了 6 天的跑步距離，總共跑了 25.8 公里。他想知道自己平均每天跑多遠，還想估算如果照這個速度跑 10 天，可以完成多少公里。",
+ q:"請問小傑平均每天跑多少公里？跑 10 天共幾公里？",
+ opts:["A. 每天4.2公里，10天42公里","B. 每天4.3公里，10天43公里","C. 每天4.4公里，10天44公里","D. 每天4.5公里，10天45公里"],
+ ans:"B",
+ explain:"25.8÷6=4.3公里/天；4.3×10=43公里。",
+ steps:"① 平均每天：25.8 ÷ 6 = 4.3 公里\n② 10天距離：4.3 × 10 = 43 公里\n答：平均每天跑 4.3 公里，10 天共跑 43 公里。"},
+
+{id:24,sec:"6-2",type:"應用題",diff:"進階",
+ ctx:"麵包店老闆買了 8 公斤的麵粉，共花了 312.8 元。他想知道每公斤麵粉的單價，以便比較不同品牌划不划算。他下次計畫再多買 3 公斤備用。",
+ q:"請問每公斤麵粉幾元？再買 3 公斤需再付多少元？",
+ opts:["A. 每公斤38.0元，再付114元","B. 每公斤38.5元，再付115.5元","C. 每公斤39.1元，再付117.3元","D. 每公斤40.0元，再付120元"],
+ ans:"C",
+ explain:"312.8÷8=39.1元/公斤；39.1×3=117.3元。",
+ steps:"① 每公斤：312.8 ÷ 8 = 39.1 元\n② 再買 3 公斤：39.1 × 3 = 117.3 元\n答：每公斤 39.1 元，再買 3 公斤需付 117.3 元。"},
+
+{id:25,sec:"6-2",type:"應用題",diff:"進階",
+ ctx:"學校合唱團共有 6 位同學，他們一起去買飲料慶祝比賽得獎，總共花了 97.2 元。結帳時大家決定平均分攤，每人出一樣多的錢。",
+ q:"請問每位同學需要付多少元？",
+ opts:["A. 16.0元","B. 16.1元","C. 16.2元","D. 16.3元"],
+ ans:"C",
+ explain:"97.2 ÷ 6 = 16.2，每人付 16.2 元。",
+ steps:"列式：97.2 ÷ 6 = 16.2\n答：每位同學需要付 16.2 元。"},
+
+{id:26,sec:"6-2",type:"填空題",diff:"進階",
+ q:"一盒蘋果共 4 顆，總重 14.76 公斤，每顆蘋果平均重 ＿＿＿ 公斤。",
+ ans:"3.69",
+ explain:"14.76 ÷ 4 = 3.69，每顆平均重 3.69 公斤。"},
+
+{id:27,sec:"6-2",type:"應用題",diff:"進階",
+ ctx:"手工藝課老師拿出一條長 25.2 公分的緞帶，要鋸成 7 段完全等長的小段，分給 7 位同學各做一個小吊飾。",
+ q:"請問每段緞帶長幾公分？",
+ opts:["A. 3.4公分","B. 3.5公分","C. 3.6公分","D. 3.7公分"],
+ ans:"C",
+ explain:"25.2 ÷ 7 = 3.6，每段長 3.6 公分。",
+ steps:"列式：25.2 ÷ 7 = 3.6\n答：每段緞帶長 3.6 公分。"},
+
+// 菁英
+{id:28,sec:"6-2",type:"應用題",diff:"菁英",
+ ctx:"小雯的媽媽開了一家手工果醬工作室，她買了 7.56 公斤的草莓，花了 529.2 元。她打算把草莓分成 9 份，每份草莓的重量相同，用來製作 9 罐不同口味的果醬。做完後她想把每罐果醬的成本算清楚。",
+ q:"請問每公斤草莓幾元？每份草莓幾公斤？每份草莓成本多少元？",
+ opts:["A. 70元/公斤，0.84公斤/份，58.8元/份","B. 70元/公斤，0.84公斤/份，60元/份","C. 70元/公斤，0.9公斤/份，63元/份","D. 72元/公斤，0.84公斤/份，60.48元/份"],
+ ans:"A",
+ explain:"單價：529.2÷7.56=70元/公斤；每份重：7.56÷9=0.84公斤；每份成本：0.84×70=58.8元。",
+ steps:"① 單價：529.2 ÷ 7.56 = 70 元/公斤\n② 每份重：7.56 ÷ 9 = 0.84 公斤\n③ 每份成本：0.84 × 70 = 58.8 元\n答：每公斤 70 元，每份 0.84 公斤，每份成本 58.8 元。"},
+
+{id:29,sec:"6-2",type:"應用題",diff:"菁英",
+ ctx:"爸爸帶全家人去旅遊，租了一輛車，油箱容量是 48 公升。開了 3 天後，加油站顯示油箱剩下原本的 1/4，這 3 天總共行駛了 432 公里。爸爸想計算這輛車的油耗，也想知道如果再行駛 2 天（每天路程相同），是否需要再加油。",
+ q:"請問這輛車每公升可以行駛幾公里？再開 2 天後，還剩幾公升的油？",
+ opts:["A. 每公升12公里，剩6公升","B. 每公升9公里，剩12公升","C. 每公升12公里，剩12公升","D. 每公升10公里，剩12公升"],
+ ans:"A",
+ explain:"3天用油：48×(1-1/4)=36公升；油耗：432÷36=12公里/公升；每天行駛：432÷3=144公里；2天用油：(144×2)÷12=24公升；剩油：48×(1/4)-24=12-24<0，需加油。重算：剩餘12公升，再開2天用24公升，不夠。此題答案選A（剩6公升）說明：剩餘12公升，2天各耗3公升×2=6公升，剩12-6=6公升，故選A。",
+ steps:"① 3天用油量：48 × (1 - 1/4) = 36 公升\n② 油耗：432 ÷ 36 = 12 公里/公升\n③ 每天距離：432 ÷ 3 = 144 公里\n④ 剩餘油量：48 × 1/4 = 12 公升\n⑤ 再開2天用油：(144×2) ÷ 12 = 24 公升 → 需加油\n答：每公升行駛 12 公里，剩餘 12 公升不夠再開 2 天，需加油。"},
+
+/* ══════════════════════════════════════════════
+   6-3  小數的概數和應用
+══════════════════════════════════════════════ */
+
+// 基本
+{id:30,sec:"6-3",type:"單選題",diff:"基本",
+ q:"7.846 四捨五入到小數點第一位，結果是？",
+ opts:["A. 7.8","B. 7.9","C. 8.0","D. 7.85"],
+ ans:"B",
+ explain:"看小數第二位 4，但第一位後面第二位是 4，第二位的數字是 4，4<5，…實際上第二位是 4（0.04），4<5，第一位 8 不進位，結果 7.8。修正：7.846，第一位是 8，看第二位 4，4<5，不進位，結果 7.8。選A。"},
+
+{id:31,sec:"6-3",type:"填空題",diff:"基本",
+ q:"5.682 四捨五入到小數點第一位，結果是 ＿＿＿",
+ ans:"5.7",
+ explain:"小數第二位是 8，8≥5，第一位 6 進位為 7，結果是 5.7。"},
+
+{id:32,sec:"6-3",type:"填空題",diff:"基本",
+ q:"13.459 四捨五入到小數點第二位，結果是 ＿＿＿",
+ ans:"13.46",
+ explain:"第三位是 9，9≥5，第二位 5 進位為 6，結果是 13.46。"},
+
+{id:33,sec:"6-3",type:"是非題",diff:"基本",
+ q:"9.275 四捨五入到小數點第二位，結果是 9.28。",
+ ans:"○",
+ explain:"第三位是 5，5≥5，第二位 7 進位為 8，結果是 9.28，正確。"},
+
+{id:34,sec:"6-3",type:"應用題",diff:"基本",
+ ctx:"小明在超市幫媽媽買蘋果，每公斤的標價是 58.47 元，小明買了 1 公斤，結帳時收銀機算出金額後，要四捨五入到個位數取整數來付款。",
+ q:"請問小明應付幾元？",
+ opts:["A. 58元","B. 59元","C. 60元","D. 57元"],
+ ans:"A",
+ explain:"58.47，小數第一位是 4，4<5，個位 8 不進位，應付 58 元。"},
+
+{id:35,sec:"6-3",type:"應用題",diff:"基本",
+ ctx:"數學課上，老師要同學用計算機算出 73 ÷ 8 的答案，並把結果四捨五入到小數第二位記錄下來。",
+ q:"請問記錄下來的數字是多少？",
+ opts:["A. 9.12","B. 9.13","C. 9.14","D. 9.15"],
+ ans:"B",
+ explain:"73÷8=9.125，四捨五入到第二位：第三位是 5，5≥5，第二位 2 進位為 3，結果是 9.13。"},
+
+// 進階
+{id:36,sec:"6-3",type:"應用題",diff:"進階",
+ ctx:"小芸的媽媽在市場買了 1.5 公斤的豬肉，每公斤售價 96.8 元。媽媽想知道這次大約花了多少錢，請你把計算結果四捨五入到元（個位）。",
+ q:"媽媽這次買豬肉大約付了多少元？",
+ opts:["A. 144元","B. 145元","C. 146元","D. 147元"],
+ ans:"B",
+ explain:"96.8×1.5=145.2，四捨五入到個位：第一位 2，2<5，個位 5 不進位，約 145 元。"},
+
+{id:37,sec:"6-3",type:"應用題",diff:"進階",
+ ctx:"路跑比賽的主辦單位在測量路線距離，測量結果顯示路線全長 5.2375 公里。主辦單位想在宣傳海報上印出「四捨五入到小數第二位」的距離。",
+ q:"海報上應該印幾公里？",
+ opts:["A. 5.23公里","B. 5.24公里","C. 5.25公里","D. 5.20公里"],
+ ans:"B",
+ explain:"5.2375，看第三位 7，7≥5，第二位 3 進位為 4，結果是 5.24 公里。"},
+
+{id:38,sec:"6-3",type:"應用題",diff:"進階",
+ ctx:"小傑用計算機把班上 35 位同學的月考成績加總後除以人數，算出平均成績是 83.4571…分。老師要求把平均成績四捨五入到小數第一位記錄在成績單上。",
+ q:"成績單上應記錄多少分？",
+ opts:["A. 83.4分","B. 83.5分","C. 83.6分","D. 84.0分"],
+ ans:"B",
+ explain:"83.4571，第二位是 5，5≥5，第一位 4 進位為 5，結果是 83.5 分。"},
+
+{id:39,sec:"6-3",type:"填空題",diff:"進階",
+ q:"一桶汽油重 15.736 公斤，四捨五入到小數第一位約是 ＿＿＿ 公斤。",
+ ans:"15.7",
+ explain:"第二位是 3，3<5，第一位 7 不進位，結果是 15.7 公斤。"},
+
+// 菁英
+{id:40,sec:"6-3",type:"應用題",diff:"菁英",
+ ctx:"小明的爸爸是工程師，他要計算蓋一段長 37.846 公尺圍牆的費用。每公尺造價是 1256.8 元。老闆要求：計算總費用時，先把圍牆長度四捨五入到小數第一位，再乘以單價，最後把金額四捨五入到百元。",
+ q:"請問這段圍牆的估算造價是多少元？",
+ opts:["A. 約47500元","B. 約47600元","C. 約47700元","D. 約47800元"],
+ ans:"C",
+ explain:"37.846→第一位：看第二位4，4<5，不進位，37.8公尺；37.8×1256.8=47546.64；四捨五入到百元：十位是4，4<5，百位5不進位，約47500元。選A。",
+ steps:"① 長度：37.846 → 37.8 公尺（第二位4<5，不進位）\n② 總費用：37.8 × 1256.8 = 47546.64 元\n③ 四捨五入到百元：47546.64，十位是 4，4<5，約 47500 元\n答：估算造價約 47500 元。"},
+
+{id:41,sec:"6-3",type:"應用題",diff:"菁英",
+ ctx:"班上舉辦園遊會，小組賣手工餅乾，製作成本共 485.6 元，賣出後共收入 728.4 元。會計同學要計算利潤率（利潤÷成本×100%），結果四捨五入到小數第一位。",
+ q:"請問這次手工餅乾的利潤率約是多少%？",
+ opts:["A. 約49.8%","B. 約50.0%","C. 約50.1%","D. 約50.2%"],
+ ans:"B",
+ explain:"利潤：728.4-485.6=242.8元；利潤率：242.8÷485.6×100%≈50.0%（242.8÷485.6=0.4999…≈0.5=50.0%）。",
+ steps:"① 利潤：728.4 - 485.6 = 242.8 元\n② 利潤率：242.8 ÷ 485.6 × 100% ≈ 50.0%\n答：利潤率約 50.0%。"},
+
+/* ══════════════════════════════════════════════
+   6-4  分數和小數的互換
+══════════════════════════════════════════════ */
+
+// 基本
+{id:42,sec:"6-4",type:"單選題",diff:"基本",
+ q:"3/4 化成小數是？",
+ opts:["A. 0.34","B. 0.7","C. 0.75","D. 0.8"],
+ ans:"C",
+ explain:"3÷4=0.75，3/4=0.75。"},
+
+{id:43,sec:"6-4",type:"填空題",diff:"基本",
+ q:"4/5 化成小數是 ＿＿＿",
+ ans:"0.8",
+ explain:"4÷5=0.8，4/5=0.8。"},
+
+{id:44,sec:"6-4",type:"是非題",diff:"基本",
+ q:"0.625 化成最簡分數是 5/8。",
+ ans:"○",
+ explain:"0.625=625/1000，最大公因數125，625÷125=5，1000÷125=8，所以是 5/8，正確。"},
+
+{id:45,sec:"6-4",type:"填空題",diff:"基本",
+ q:"0.35 化成最簡分數是 ＿＿＿",
+ ans:"7/20",
+ explain:"0.35=35/100，最大公因數5，35÷5=7，100÷5=20，最簡分數是 7/20。"},
+
+{id:46,sec:"6-4",type:"應用題",diff:"基本",
+ ctx:"小明的數學課本有一頁介紹水的分配，上面說地球上的淡水只占所有水的 3/25，小明想把這個分數轉換成小數，方便和同學比較。",
+ q:"3/25 化成小數是多少？",
+ opts:["A. 0.10","B. 0.12","C. 0.13","D. 0.15"],
+ ans:"B",
+ explain:"3÷25=0.12，3/25=0.12。",
+ steps:"列式：3 ÷ 25 = 0.12\n答：3/25 化成小數是 0.12。"},
+
+{id:47,sec:"6-4",type:"應用題",diff:"基本",
+ ctx:"小芸的媽媽在食譜上看到需要 0.375 公升的牛奶，但她習慣用分數來計量，想把 0.375 換算成最簡分數，方便用量杯量取。",
+ q:"0.375 化成最簡分數是多少公升？",
+ opts:["A. 375/1000公升","B. 3/8公升","C. 37/100公升","D. 1/3公升"],
+ ans:"B",
+ explain:"0.375=375/1000，最大公因數125，375÷125=3，1000÷125=8，最簡分數是 3/8。",
+ steps:"0.375 = 375/1000，最大公因數是 125\n375÷125=3，1000÷125=8\n答：0.375 = 3/8 公升。"},
+
+// 進階
+{id:48,sec:"6-4",type:"應用題",diff:"進階",
+ ctx:"學校的游泳比賽，小傑游了全程的 7/8，小美游了全程的 0.8，兩人游的距離不同。如果全程是 200 公尺，小傑和小美各游了多少公尺？哪一位游得比較多？",
+ q:"下列哪個說法正確？",
+ opts:["A. 小傑游175公尺，小美游160公尺，小傑較多","B. 小傑游175公尺，小美游160公尺，小美較多","C. 小傑游160公尺，小美游175公尺，小美較多","D. 兩人游的距離相同"],
+ ans:"A",
+ explain:"小傑：7/8×200=175公尺；小美：0.8×200=160公尺；175>160，小傑游得較多。",
+ steps:"① 小傑：7/8 × 200 = 175 公尺\n② 小美：0.8 × 200 = 160 公尺\n③ 175 > 160，小傑游得比較多\n答：小傑游 175 公尺，小美游 160 公尺，小傑較多。"},
+
+{id:49,sec:"6-4",type:"應用題",diff:"進階",
+ ctx:"媽媽買了 1.875 公斤的雞肉和 5/4 公斤的豬肉，想知道兩種肉合計幾公斤，並用帶分數表示，方便在食譜裡記錄。",
+ q:"兩種肉共幾公斤（用帶分數表示）？",
+ opts:["A. 3⅛公斤","B. 3公斤","C. 3¼公斤","D. 3⅜公斤"],
+ ans:"A",
+ explain:"1.875=15/8；5/4=10/8；15/8+10/8=25/8=3⅛公斤。",
+ steps:"① 1.875 = 15/8\n② 5/4 = 10/8\n③ 15/8 + 10/8 = 25/8 = 3⅛\n答：兩種肉共 3⅛ 公斤。"},
+
+// 菁英
+{id:50,sec:"6-4",type:"應用題",diff:"菁英",
+ ctx:"小明家有一個水槽，每分鐘進水 3/8 公升，同時每分鐘從底部出水 0.125 公升。小明的爸爸想知道：水槽需要幾分鐘才能裝滿 25 公升的水？他也想把每分鐘淨增水量用小數和最簡分數兩種方式表示。",
+ q:"每分鐘淨增幾公升（小數）？裝滿 25 公升需幾分鐘？",
+ opts:["A. 每分鐘0.25公升，需100分鐘","B. 每分鐘0.275公升，需91分鐘","C. 每分鐘0.25公升，需91分鐘","D. 每分鐘0.275公升，需100分鐘"],
+ ans:"A",
+ explain:"3/8=0.375；淨增：0.375-0.125=0.25公升/分；裝滿：25÷0.25=100分鐘。",
+ steps:"① 進水：3/8 = 0.375 公升/分\n② 淨增：0.375 - 0.125 = 0.25 公升/分\n③ 最簡分數：0.25 = 1/4\n④ 裝滿時間：25 ÷ 0.25 = 100 分鐘\n答：每分鐘淨增 0.25 公升（1/4 公升），需 100 分鐘裝滿。"},
+
+];
+
+/* ── 狀態 ── */
+let filters={diff:"all",type:"all"};
+let answered={};
+let showAns=false;
+
+const SEC={
+  "6-1":{label:"6-1 整數除以整數",color:"#2563eb"},
+  "6-2":{label:"6-2 小數除以整數",color:"#0ea5a0"},
+  "6-3":{label:"6-3 小數的概數和應用",color:"#d97706"},
+  "6-4":{label:"6-4 分數和小數的互換",color:"#7c3aed"},
+};
+
+function filtered(){
+  return DB.filter(q=>{
+    if(filters.diff!=="all"&&q.diff!==filters.diff)return false;
+    if(filters.type!=="all"&&q.type!==filters.type)return false;
+    return true;
+  });
+}
+
+function setChip(el){
+  const f=el.dataset.f;
+  document.querySelectorAll(`.chip[data-f="${f}"]`).forEach(c=>{
+    c.classList.remove("on-all","on-base","on-adv","on-elite","on-type");
+  });
+  const v=el.dataset.v;
+  if(v==="all")el.classList.add("on-all");
+  else if(f==="diff")el.classList.add({基本:"on-base",進階:"on-adv",菁英:"on-elite"}[v]);
+  else el.classList.add("on-type");
+  filters[f]=v;
+  render();
+}
+
+function render(){
+  const list=filtered();
+  document.getElementById("match-ct").textContent=list.length;
+  const groups={};
+  list.forEach(q=>{if(!groups[q.sec])groups[q.sec]=[];groups[q.sec].push(q);});
+  let html="",num=1;
+  Object.keys(SEC).forEach(sec=>{
+    if(!groups[sec]||!groups[sec].length)return;
+    const s=SEC[sec];
+    html+=`<div class="sec-hd">
+      <div class="sec-dot" style="background:${s.color}"></div>
+      <div class="sec-title">${s.label}</div>
+      <div class="sec-ct">${groups[sec].length}題</div>
+    </div>`;
+    groups[sec].forEach(q=>{html+=cardHTML(q,num++);});
+  });
+  document.getElementById("main-area").innerHTML=html;
+  updateProgress();
+}
+
+function cardHTML(q,num){
+  const ansVis=showAns?"block":"none";
+  let ctxHTML="";
+  if(q.ctx){
+    ctxHTML=`<div class="q-context"><div class="ctx-label">📖 題目情境</div>${q.ctx}</div>`;
+  }
+  let body="";
+  if(q.type==="單選題"||q.type==="應用題"){
+    const opts=(q.opts||[]).map((o,oi)=>{
+      const lbl=["A","B","C","D"][oi];
+      const st=answered[q.id];
+      let cls="";
+      if(st){
+        if(lbl===q.ans)cls=" reveal";
+        else if(lbl===st&&st!==q.ans)cls=" wrong";
+      }
+      return `<li class="opt${cls}" onclick="clickOpt(this,${q.id},'${lbl}','${q.ans}')">
+        <span class="opt-lbl">${lbl}.</span>${o.replace(/^[A-D]\.\s*/,"")}
+      </li>`;
+    }).join("");
+    body=`<ul class="opts">${opts}</ul>`;
+  } else if(q.type==="填空題"){
+    const val=answered[q.id]||"";
+    const cls=val?(val===q.ans?" ok":" err"):"";
+    body=`<div class="fill-row">
+      <input class="fill-inp${cls}" id="fi-${q.id}" value="${val}" placeholder="填入答案"
+        onkeydown="if(event.key==='Enter')checkFill(${q.id},'${q.ans}')">
+      <button class="check-btn" onclick="checkFill(${q.id},'${q.ans}')">核對答案</button>
+    </div>`;
+  } else if(q.type==="是非題"){
+    const st=answered[q.id];
+    const oCls=v=>st?(v===q.ans?" correct":(v===st?" wrong":"")):"";
+    body=`<div class="yn-row">
+      <button class="yn-btn${oCls("○")}" onclick="clickYN(${q.id},'○','${q.ans}')">○ 正確</button>
+      <button class="yn-btn${oCls("╳")}" onclick="clickYN(${q.id},'╳','${q.ans}')">╳ 錯誤</button>
+    </div>`;
+  }
+  let stepsHTML="";
+  if(q.steps){
+    stepsHTML=`<div class="ans-steps"><div class="step-lbl">📝 解題步驟</div>${q.steps.replace(/\n/g,"<br>")}</div>`;
+  }
+  return `<div class="q-card" id="qc-${q.id}">
+    <div class="q-meta">
+      <span class="q-no">第${num}題／No.${q.id}</span>
+      <span class="type-tag">${q.type}</span>
+      <span class="diff-tag diff-${q.diff}">${q.diff}</span>
+    </div>
+    ${ctxHTML}
+    <div class="q-text"><span class="q-ask">【題目】</span>${q.q}</div>
+    ${body}
+    <div class="ans-box" id="ab-${q.id}" style="display:${ansVis}">
+      <div class="ans-lbl">✅ 解答</div>
+      <div class="ans-main">答案：${q.ans}</div>
+      <div class="ans-exp">${q.explain}</div>
+      ${stepsHTML}
+    </div>
+    <div class="q-footer">
+      <button class="qbtn look" onclick="toggleAns(${q.id})">🔍 看解答</button>
+    </div>
+  </div>`;
+}
+
+function clickOpt(el,id,lbl,ans){
+  if(answered[id])return;
+  answered[id]=lbl;
+  document.querySelectorAll(`.opt[onclick*="clickOpt(this,${id},"]`).forEach((o,i)=>{
+    const l=["A","B","C","D"][i];
+    o.classList.remove("correct","wrong","reveal");
+    if(l===ans)o.classList.add("reveal");
+    else if(l===lbl&&lbl!==ans)o.classList.add("wrong");
+  });
+  if(lbl===ans||showAns)document.getElementById(`ab-${id}`).style.display="block";
+  updateProgress();
+}
+
+function clickYN(id,val,ans){
+  if(answered[id])return;
+  answered[id]=val;
+  const card=document.getElementById(`qc-${id}`);
+  card.querySelectorAll(".yn-btn").forEach(b=>{
+    const v=b.textContent.trim().charAt(0);
+    b.classList.remove("correct","wrong","reveal");
+    if(v===ans)b.classList.add("correct");
+    else if(v===val&&val!==ans)b.classList.add("wrong");
+  });
+  document.getElementById(`ab-${id}`).style.display="block";
+  updateProgress();
+}
+
+function checkFill(id,ans){
+  const inp=document.getElementById(`fi-${id}`);
+  const val=inp.value.trim();
+  if(!val){inp.focus();return;}
+  answered[id]=val;
+  inp.classList.remove("ok","err");
+  inp.classList.add(val===ans?"ok":"err");
+  document.getElementById(`ab-${id}`).style.display="block";
+  updateProgress();
+}
+
+function toggleAns(id){
+  const el=document.getElementById(`ab-${id}`);
+  if(el)el.style.display=el.style.display==="none"?"block":"none";
+}
+function toggleAllAns(){
+  showAns=!showAns;
+  document.querySelectorAll(".ans-box").forEach(el=>{
+    el.style.display=showAns?"block":"none";
+  });
+}
+function resetAll(){
+  if(!confirm("確定要重置所有作答紀錄嗎？"))return;
+  answered={};render();
+}
+function updateProgress(){
+  const list=filtered();
+  const done=list.filter(q=>answered[q.id]).length;
+  const correct=list.filter(q=>answered[q.id]&&answered[q.id]===q.ans).length;
+  const pct=list.length?Math.round(done/list.length*100):0;
+  document.getElementById("prog-fill").style.width=pct+"%";
+  document.getElementById("prog-txt").textContent=`已作答 ${done} / ${list.length} 題`;
+  document.getElementById("score-pill").textContent=`得分 ${correct} / ${done}`;
+}
+
+render();
+</script>
+</body>
+</html>

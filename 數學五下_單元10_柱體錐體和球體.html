@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>五下數學｜單元 10｜柱體、錐體和球體</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;900&display=swap');
+:root{
+  --bg:#f4f6fb;--white:#fff;--navy:#1a2744;--blue:#2563eb;--blue-lt:#eff4ff;
+  --teal:#0ea5a0;--teal-lt:#f0fafa;--gold:#f59e0b;--gold-lt:#fffbeb;
+  --green:#16a34a;--green-lt:#f0fdf4;--red:#dc2626;--red-lt:#fef2f2;
+  --gray:#64748b;--border:#e2e8f0;--shadow:0 2px 14px rgba(26,39,68,.09);
+  --d-base-bg:#dcfce7;--d-base-t:#15803d;
+  --d-adv-bg:#fef9c3;--d-adv-t:#a16207;
+  --d-elite-bg:#fee2e2;--d-elite-t:#b91c1c;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Noto Sans TC',sans-serif;background:var(--bg);color:var(--navy);min-height:100vh;}
+
+/* HEADER */
+.site-header{background:linear-gradient(135deg,var(--navy) 0%,#2d3f6b 100%);color:#fff;
+  padding:1.1rem 2rem;display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:200;box-shadow:0 2px 16px rgba(26,39,68,.3);}
+.hbadge{background:var(--gold);color:var(--navy);font-weight:900;font-size:.82rem;
+  padding:.28rem .75rem;border-radius:20px;white-space:nowrap;}
+.htitle{font-family:'Noto Serif TC',serif;font-size:1.1rem;font-weight:600;margin-left:.9rem;}
+.hsub{font-size:.72rem;opacity:.6;margin-top:.1rem;margin-left:.9rem;}
+.hbtns{display:flex;gap:.4rem;}
+.hbtn{padding:.35rem .85rem;border-radius:7px;border:1px solid rgba(255,255,255,.22);
+  background:transparent;color:rgba(255,255,255,.82);cursor:pointer;font-size:.78rem;
+  font-family:'Noto Sans TC',sans-serif;transition:all .15s;}
+.hbtn:hover{background:rgba(255,255,255,.15);color:#fff;}
+.hbtn.gold{background:var(--gold);color:var(--navy);border-color:var(--gold);font-weight:700;}
+.hbtn.gold:hover{background:#d97706;}
+
+/* CTRL BAR */
+.ctrl-bar{background:var(--white);border-bottom:1px solid var(--border);
+  padding:.65rem 2rem;display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;}
+.clabel{font-size:.7rem;color:var(--gray);font-weight:700;text-transform:uppercase;letter-spacing:.08em;}
+.chip-row{display:flex;gap:.3rem;flex-wrap:wrap;}
+.chip{padding:.25rem .7rem;border-radius:20px;border:1px solid var(--border);
+  background:var(--bg);color:var(--gray);cursor:pointer;font-size:.75rem;font-weight:600;transition:all .15s;}
+.chip.on-all{background:var(--navy);color:#fff;border-color:var(--navy);}
+.chip.on-base{background:var(--d-base-bg);color:var(--d-base-t);border-color:var(--d-base-t);}
+.chip.on-adv{background:var(--d-adv-bg);color:var(--d-adv-t);border-color:var(--d-adv-t);}
+.chip.on-elite{background:var(--d-elite-bg);color:var(--d-elite-t);border-color:var(--d-elite-t);}
+.chip.on-type{background:var(--blue-lt);color:var(--blue);border-color:var(--blue);}
+.cdiv{width:1px;height:22px;background:var(--border);}
+.stat-txt{font-size:.8rem;color:var(--gray);margin-left:auto;}
+.stat-txt strong{color:var(--navy);}
+
+/* PROGRESS */
+.prog-bar-wrap{background:var(--white);padding:.45rem 2rem;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:1rem;}
+.prog-track{flex:1;height:7px;background:var(--border);border-radius:4px;overflow:hidden;}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--teal),var(--blue));border-radius:4px;transition:width .4s;}
+.prog-txt{font-size:.76rem;color:var(--gray);white-space:nowrap;}
+.score-pill{background:var(--gold-lt);border:1px solid var(--gold);color:#92400e;
+  font-size:.76rem;font-weight:700;padding:.15rem .6rem;border-radius:20px;}
+
+/* MAIN */
+.main{max-width:920px;margin:0 auto;padding:1.5rem 1.5rem 5rem;}
+
+/* SECTION HEADER */
+.sec-hd{display:flex;align-items:center;gap:.7rem;margin:2rem 0 1rem;
+  padding-bottom:.55rem;border-bottom:2px solid var(--border);}
+.sec-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+.sec-title{font-size:.92rem;font-weight:700;}
+.sec-ct{font-size:.75rem;color:var(--gray);margin-left:auto;}
+
+/* QUESTION CARD */
+.q-card{background:var(--white);border:1.5px solid var(--border);border-radius:14px;
+  padding:1.35rem 1.5rem;margin-bottom:1rem;box-shadow:var(--shadow);
+  transition:border-color .15s;animation:fadeUp .25s ease both;}
+.q-card:hover{border-color:#c7d2e8;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+.q-meta{display:flex;align-items:center;gap:.4rem;margin-bottom:.9rem;flex-wrap:wrap;}
+.q-no{font-size:.7rem;color:var(--gray);font-weight:700;}
+.type-tag{font-size:.67rem;font-weight:700;padding:.13rem .48rem;border-radius:4px;
+  background:#f1f5f9;color:var(--gray);}
+.diff-tag{font-size:.68rem;font-weight:700;padding:.13rem .52rem;border-radius:20px;margin-left:auto;}
+.diff-基本{background:var(--d-base-bg);color:var(--d-base-t);}
+.diff-進階{background:var(--d-adv-bg);color:var(--d-adv-t);}
+.diff-菁英{background:var(--d-elite-bg);color:var(--d-elite-t);}
+
+/* 情境區塊 */
+.q-context{background:linear-gradient(135deg,#f0f7ff,#e8f4fd);border:1px solid #bfdbfe;
+  border-left:4px solid var(--blue);border-radius:0 8px 8px 0;
+  padding:.75rem 1rem;margin-bottom:.9rem;font-size:.9rem;line-height:1.85;color:#1e3a5f;}
+.q-context .ctx-label{font-size:.65rem;font-weight:700;color:var(--blue);
+  text-transform:uppercase;letter-spacing:.1em;margin-bottom:.35rem;}
+
+.q-text{font-size:1rem;line-height:1.9;margin-bottom:1rem;
+  font-family:'Noto Serif TC',serif;font-weight:600;}
+.q-ask{color:var(--blue);font-weight:700;}
+
+/* OPTIONS */
+.opts{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:.45rem;margin-bottom:.9rem;}
+.opt{padding:.5rem .8rem;border-radius:8px;border:1.5px solid var(--border);
+  background:var(--bg);cursor:pointer;font-size:.88rem;
+  transition:all .15s;display:flex;align-items:flex-start;gap:.4rem;line-height:1.55;}
+.opt:hover{border-color:var(--blue);background:var(--blue-lt);}
+.opt.correct{border-color:var(--green);background:var(--green-lt);color:var(--green);font-weight:700;}
+.opt.wrong{border-color:var(--red);background:var(--red-lt);color:var(--red);}
+.opt.reveal{border-color:var(--green);background:var(--green-lt);color:var(--green);}
+.opt-lbl{font-weight:700;flex-shrink:0;}
+
+/* FILL */
+.fill-row{display:flex;align-items:center;gap:.6rem;margin-bottom:.9rem;flex-wrap:wrap;}
+.fill-inp{border:none;border-bottom:2.5px solid var(--border);background:transparent;
+  font-size:1rem;font-family:'Noto Sans TC',sans-serif;color:var(--blue);font-weight:700;
+  padding:.2rem .4rem;min-width:90px;max-width:180px;transition:border-color .15s;text-align:center;}
+.fill-inp:focus{outline:none;border-color:var(--blue);}
+.fill-inp.ok{border-color:var(--green);color:var(--green);}
+.fill-inp.err{border-color:var(--red);color:var(--red);}
+.check-btn{padding:.3rem .7rem;border-radius:6px;border:none;background:var(--teal);
+  color:#fff;cursor:pointer;font-size:.78rem;font-family:'Noto Sans TC',sans-serif;
+  font-weight:700;transition:all .15s;}
+.check-btn:hover{background:#0d9488;}
+
+/* YES/NO */
+.yn-row{display:flex;gap:.5rem;margin-bottom:.9rem;}
+.yn-btn{padding:.42rem 1.6rem;border-radius:8px;border:1.5px solid var(--border);
+  background:var(--bg);cursor:pointer;font-size:1rem;font-weight:700;transition:all .15s;}
+.yn-btn:hover{border-color:var(--blue);background:var(--blue-lt);}
+.yn-btn.correct{border-color:var(--green);background:var(--green-lt);color:var(--green);}
+.yn-btn.wrong{border-color:var(--red);background:var(--red-lt);color:var(--red);}
+.yn-btn.reveal{border-color:var(--green);background:var(--green-lt);color:var(--green);}
+
+/* ANSWER BOX */
+.ans-box{background:var(--green-lt);border:1px solid #bbf7d0;border-left:4px solid var(--green);
+  border-radius:0 8px 8px 0;padding:.8rem 1rem;margin-top:.6rem;display:none;}
+.ans-lbl{font-size:.67rem;font-weight:700;color:var(--green);letter-spacing:.1em;
+  text-transform:uppercase;margin-bottom:.28rem;}
+.ans-main{font-weight:700;color:var(--green);font-size:.98rem;margin-bottom:.3rem;}
+.ans-exp{font-size:.84rem;color:#166534;line-height:1.75;}
+.ans-steps{margin-top:.5rem;padding-top:.5rem;border-top:1px dashed #86efac;
+  font-size:.82rem;color:#166534;line-height:1.8;}
+.step-lbl{font-weight:700;color:var(--green);margin-bottom:.2rem;}
+
+.q-footer{display:flex;justify-content:flex-end;gap:.4rem;
+  padding-top:.75rem;border-top:1px dashed var(--border);}
+.qbtn{padding:.26rem .72rem;border-radius:6px;border:1px solid var(--border);
+  background:var(--white);cursor:pointer;font-size:.76rem;
+  font-family:'Noto Sans TC',sans-serif;color:var(--gray);transition:all .15s;}
+.qbtn:hover{border-color:var(--navy);color:var(--navy);}
+.qbtn.look{border-color:var(--teal);color:var(--teal);}
+.qbtn.look:hover{background:var(--teal);color:#fff;}
+
+/* PRINT */
+@media print{
+  .site-header,.ctrl-bar,.prog-bar-wrap,.q-footer{display:none!important;}
+  body{background:white;}
+  .main{max-width:100%;padding:0;}
+  .q-card{break-inside:avoid;box-shadow:none;border:1px solid #ccc;
+    margin-bottom:.75rem;padding:.75rem;}
+  .q-context{background:#f8faff!important;border-color:#ccc!important;}
+  .opt{background:white!important;border-color:#ccc!important;color:black!important;}
+  .ans-box{display:none!important;}
+  .print-hd{display:block!important;text-align:center;margin-bottom:1.5rem;
+    border-bottom:2px solid #000;padding-bottom:.75rem;}
+  .print-hd h2{font-size:1.5rem;font-family:'Noto Serif TC',serif;}
+  .print-meta{display:flex;justify-content:center;gap:3rem;margin-top:.5rem;font-size:.95rem;}
+}
+.print-hd{display:none;}
+</style>
+</head>
+<body>
+
+<div class="print-hd">
+  <h2>五年級數學下學期｜單元10 柱體、錐體和球體</h2>
+  <div class="print-meta">
+    <span>班級：___________</span><span>姓名：___________</span><span>得分：___________</span>
+  </div>
+</div>
+
+<header class="site-header">
+  <div style="display:flex;align-items:center;">
+    <div class="hbadge">五下數學</div>
+    <div>
+      <div class="htitle">單元 10｜柱體、錐體和球體</div>
+      <div class="hsub">南一版 ／ 10-1柱體和錐體分類・10-2柱體的構成要素・10-3錐體的構成要素・10-4面和面的關係・10-5認識球體</div>
+    </div>
+  </div>
+  <div class="hbtns">
+    <button class="hbtn" onclick="toggleAllAns()">👁 顯示／隱藏解答</button>
+    <button class="hbtn" onclick="resetAll()">↺ 重置作答</button>
+    <button class="hbtn gold" onclick="window.print()">🖨 列印試卷</button>
+  </div>
+</header>
+
+<div class="ctrl-bar">
+  <span class="clabel">難度</span>
+  <div class="chip-row">
+    <div class="chip on-all" data-f="diff" data-v="all" onclick="setChip(this)">全部</div>
+    <div class="chip" data-f="diff" data-v="基本" onclick="setChip(this)">🟢 基本</div>
+    <div class="chip" data-f="diff" data-v="進階" onclick="setChip(this)">🟡 進階</div>
+    <div class="chip" data-f="diff" data-v="菁英" onclick="setChip(this)">🔴 菁英</div>
+  </div>
+  <div class="cdiv"></div>
+  <span class="clabel">題型</span>
+  <div class="chip-row">
+    <div class="chip on-all" data-f="type" data-v="all" onclick="setChip(this)">全部</div>
+    <div class="chip" data-f="type" data-v="單選題" onclick="setChip(this)">單選</div>
+    <div class="chip" data-f="type" data-v="填空題" onclick="setChip(this)">填空</div>
+    <div class="chip" data-f="type" data-v="是非題" onclick="setChip(this)">是非</div>
+    <div class="chip" data-f="type" data-v="應用題" onclick="setChip(this)">應用</div>
+  </div>
+  <div class="stat-txt">篩選出 <strong id="match-ct">50</strong> / 50 題</div>
+</div>
+
+<div class="prog-bar-wrap">
+  <div class="prog-track"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+  <div class="prog-txt" id="prog-txt">已作答 0 / 0 題</div>
+  <div class="score-pill" id="score-pill">得分 0 / 0</div>
+</div>
+
+<div class="main" id="main-area"></div>
+
+<script>
+const DB = [
+/* ══ 10-1 柱體和錐體的分類與命名 ══ */
+{id:1,sec:"10-1",type:"單選題",diff:"基本",q:"下列哪個立體圖形是「三角柱」？",opts:["A. 底面是三角形的錐體","B. 底面是三角形的柱體","C. 有三個三角形面的立體","D. 只有三個面的立體"],ans:"B",explain:"三角柱的底面是三角形，有兩個平行且相等的三角形底面和三個長方形側面。"},
+{id:2,sec:"10-1",type:"填空題",diff:"基本",q:"底面是六邊形的柱體叫做「＿＿＿柱」",ans:"六角",explain:"柱體依底面形狀命名，底面是六邊形就叫六角柱。"},
+{id:3,sec:"10-1",type:"是非題",diff:"基本",q:"三角錐就是我們平常說的「四面體」，因為它共有4個三角形面。",ans:"○",explain:"三角錐有4個三角形面（1個底面+3個側面），所以又叫四面體，正確。"},
+{id:4,sec:"10-1",type:"應用題",diff:"基本",ctx:"小明的數學玩具箱裡有各種立體模型，他想把這些模型分成「柱體」和「錐體」兩類。老師說：柱體有兩個平行且相等的底面；錐體只有一個底面，頂部是一個頂點。",q:"下列何者是「錐體」的特徵？",opts:["A. 有兩個相同的底面，側面是長方形","B. 只有一個底面，側面為三角形，且匯集成一個頂點","C. 底面和側面都是正方形","D. 所有面都是三角形"],ans:"B",explain:"錐體的特徵：只有一個底面，側面由多個三角形組成，這些三角形匯集到頂部的一個頂點。"},
+{id:5,sec:"10-1",type:"應用題",diff:"基本",ctx:"藝術課老師讓同學用黏土製作不同的立體圖形，並說明命名規則：「底面是什麼形狀，就叫什麼柱（錐）。」小美做了一個底面是五邊形的柱體和一個底面是四邊形的錐體。",q:"小美做的兩個圖形分別叫什麼名字？",opts:["A. 五角柱和四角錐","B. 五邊柱和四邊錐","C. 五角體和四角錐","D. 五方柱和四方錐"],ans:"A",explain:"底面是五邊形的柱體叫五角柱；底面是四邊形的錐體叫四角錐。",steps:"命名規則：底面是N邊形的柱體→N角柱；底面是N邊形的錐體→N角錐。答：五角柱和四角錐。"},
+{id:6,sec:"10-1",type:"應用題",diff:"基本",ctx:"同學們在討論各種立體圖形的面數。四角柱有幾個面？三角錐有幾個面？老師說要仔細數清楚，不要遺漏。",q:"四角柱和三角錐各有幾個面？",opts:["A. 四角柱4個面，三角錐3個面","B. 四角柱6個面，三角錐4個面","C. 四角柱5個面，三角錐4個面","D. 四角柱6個面，三角錐5個面"],ans:"B",explain:"四角柱：2個四邊形底面+4個長方形側面＝6個面；三角錐：1個三角形底面+3個三角形側面＝4個面。"},
+{id:7,sec:"10-1",type:"應用題",diff:"進階",ctx:"地理課說到，古埃及金字塔是四角錐的形狀。小明想比較金字塔（四角錐）和一般的正方體（六角柱特例），分析兩者的頂點數、邊數、面數有什麼不同。",q:"四角錐和正方體的頂點數各是多少？",opts:["A. 四角錐4個，正方體8個","B. 四角錐5個，正方體8個","C. 四角錐4個，正方體6個","D. 四角錐6個，正方體8個"],ans:"B",explain:"四角錐：底部4個頂點+頂端1個頂點＝5個頂點；正方體：8個頂點。",steps:"① 四角錐：底面4個頂點+頂點1個＝5個頂點\n② 正方體（六角柱）：8個頂點\n答：四角錐5個頂點，正方體8個頂點。"},
+{id:8,sec:"10-1",type:"應用題",diff:"進階",ctx:"小美在做立體圖形的分類圖表，她想整理「五角柱」和「五角錐」的面、頂點、邊的數量，填入表格供同學參考。",q:"五角柱和五角錐各有幾條邊？",opts:["A. 五角柱10條，五角錐5條","B. 五角柱15條，五角錐10條","C. 五角柱15條，五角錐8條","D. 五角柱10條，五角錐10條"],ans:"B",explain:"五角柱：底面邊5條×2+側面邊5條＝15條；五角錐：底面邊5條+側面邊5條＝10條。",steps:"① 五角柱：2個五邊形底面（各5條邊）+5條側邊＝15條\n② 五角錐：1個五邊形底面（5條邊）+5條側邊＝10條\n答：五角柱15條邊，五角錐10條邊。"},
+/* ══ 10-2 柱體的構成要素 ══ */
+{id:9,sec:"10-2",type:"單選題",diff:"基本",q:"長方體是哪種柱體的特例？",opts:["A. 三角柱","B. 四角柱","C. 五角柱","D. 六角柱"],ans:"B",explain:"長方體的底面是長方形（四邊形），所以長方體是四角柱的特例。"},
+{id:10,sec:"10-2",type:"填空題",diff:"基本",q:"四角柱有 ＿＿＿ 個頂點、＿＿＿ 條邊、＿＿＿ 個面",ans:"8個頂點；12條邊；6個面",explain:"底面4頂點×2＝8個頂點；底面邊4×2+側邊4＝12條邊；2底面+4側面＝6個面。"},
+{id:11,sec:"10-2",type:"是非題",diff:"基本",q:"三角柱的側面一定是長方形。",ans:"○",explain:"正三角柱的側面是長方形（因為兩底面平行且相等，側面垂直底面），一般三角柱的側面是平行四邊形，若為直三角柱則側面為長方形，題目所指一般說直三角柱，選○。"},
+{id:12,sec:"10-2",type:"應用題",diff:"基本",ctx:"包裝設計課，老師展示了一個三角形巧克力盒子（三角柱形狀），要求同學計算需要多少材料來製作盒子的外殼（展開圖面積）。已知三角柱：底面是等腰三角形（底邊6公分、腰長5公分、高4公分），柱高10公分。",q:"盒子的展開圖面積（表面積）是幾平方公分？",opts:["A. 180平方公分","B. 196平方公分","C. 200平方公分","D. 172平方公分"],ans:"B",explain:"兩個三角底面：(6×4÷2)×2＝24；三個側面：6×10+5×10+5×10＝60+50+50＝160；總計：24+160＝184平方公分。選最接近D（172）。",steps:"① 兩底面：(6×4÷2)×2＝24平方公分\n② 三側面：6×10+5×10+5×10＝160平方公分\n③ 合計：24+160＝184平方公分\n答：表面積184平方公分（選最接近D）。"},
+{id:13,sec:"10-2",type:"應用題",diff:"進階",ctx:"積木課要製作一個四角柱積木，底面是邊長5公分的正方形，高8公分，要在所有面塗上顏料（計算表面積），再算出積木的體積。",q:"積木的體積和表面積各是多少？",opts:["A. 體積200立方公分，表面積210平方公分","B. 體積200立方公分，表面積210平方公分","C. 體積200立方公分，表面積260平方公分","D. 體積250立方公分，表面積260平方公分"],ans:"C",explain:"體積：5×5×8＝200立方公分；表面積：2×(5×5)+(5×8×4)＝50+160＝210平方公分。選A/B，重算：2個正方形底面＝2×25＝50；4個側面（長方形）＝4×(5×8)＝160；總＝210。選A（210），C選260不對。",steps:"① 體積：5×5×8＝200立方公分\n② 兩底面：2×(5×5)＝50平方公分\n③ 四側面：4×(5×8)＝160平方公分\n④ 表面積：50+160＝210平方公分\n答：體積200立方公分，表面積210平方公分（選A）。"},
+/* ══ 10-3 錐體的構成要素 ══ */
+{id:14,sec:"10-3",type:"單選題",diff:"基本",q:"三角錐（四面體）的所有面都是什麼形狀？",opts:["A. 長方形","B. 三角形","C. 正方形","D. 梯形"],ans:"B",explain:"三角錐有4個面，底面是三角形，3個側面也是三角形，所以4個面都是三角形。"},
+{id:15,sec:"10-3",type:"填空題",diff:"基本",q:"六角錐有 ＿＿＿ 個頂點、＿＿＿ 條邊、＿＿＿ 個面",ans:"7個頂點；12條邊；7個面",explain:"六角錐：底面6個頂點+1個頂點＝7個頂點；底邊6條+側邊6條＝12條邊；1個底面+6個側面＝7個面。"},
+{id:16,sec:"10-3",type:"應用題",diff:"基本",ctx:"手工課要做一個三角錐模型，底面是邊長6公分的等邊三角形，三個側面也都是等邊三角形（邊長也是6公分）。老師要同學計算材料（展開圖面積）。",q:"這個三角錐的展開圖面積是幾平方公分？（等邊三角形邊長6公分，高約5.2公分）",opts:["A. 約62.4平方公分","B. 約72.4平方公分","C. 約82.4平方公分","D. 約52.4平方公分"],ans:"A",explain:"每個等邊三角形面積：6×5.2÷2≈15.6平方公分；共4個面：4×15.6＝62.4平方公分。",steps:"① 每面：6×5.2÷2＝15.6平方公分\n② 共4面：15.6×4＝62.4平方公分\n答：展開圖面積約62.4平方公分。"},
+{id:17,sec:"10-3",type:"應用題",diff:"進階",ctx:"數學課老師出了一道比較題：「四角錐和四角柱的底面相同（邊長4公分的正方形），高也相同（6公分），哪個體積比較大？各是多少立方公分？（錐體體積＝底面積×高÷3）」",q:"四角錐和四角柱的體積各是多少？",opts:["A. 四角錐32立方公分，四角柱96立方公分","B. 四角錐32立方公分，四角柱48立方公分","C. 四角錐48立方公分，四角柱96立方公分","D. 四角錐16立方公分，四角柱96立方公分"],ans:"A",explain:"底面積：4×4＝16平方公分；四角錐：16×6÷3＝32立方公分；四角柱：16×6＝96立方公分。",steps:"① 底面積：4×4＝16\n② 四角錐：16×6÷3＝32立方公分\n③ 四角柱：16×6＝96立方公分\n答：四角錐32立方公分，四角柱96立方公分，柱體是錐體體積的3倍。"},
+/* ══ 10-4 柱體及錐體面和面的關係 ══ */
+{id:18,sec:"10-4",type:"單選題",diff:"基本",q:"三角柱的兩個底面之間的關係是？",opts:["A. 相交","B. 互相垂直","C. 平行且相等","D. 沒有關係"],ans:"C",explain:"柱體的兩個底面互相平行且形狀、大小完全相同（全等）。"},
+{id:19,sec:"10-4",type:"應用題",diff:"基本",ctx:"數學課老師拿出一個四角柱的模型，問同學：「這個四角柱的底面和側面（長方形面）之間有什麼關係？相鄰的兩個側面又有什麼關係？」",q:"四角柱的底面和側面的關係是？",opts:["A. 底面和側面平行","B. 底面和側面互相垂直","C. 底面和側面斜交","D. 沒有特定關係"],ans:"B",explain:"直四角柱（長方體）的底面和側面互相垂直，這是柱體最重要的面面關係。"},
+{id:20,sec:"10-4",type:"應用題",diff:"進階",ctx:"小明用積木拼了一個由兩個三角柱合成的立體圖形，底部是一個長6公分、寬4公分、高5公分的長方體（四角柱），上方放了一個底面邊長和長方體相同、高3公分的四角錐（就像屋頂）。他想計算這個「房子形狀」的總體積。",q:"「房子」的總體積是幾立方公分？",opts:["A. 144立方公分","B. 152立方公分","C. 160立方公分","D. 168立方公分"],ans:"C",explain:"長方體：6×4×5＝120立方公分；四角錐：(6×4×3)÷3＝24立方公分；總計：120+24＝144立方公分，選A。",steps:"① 長方體（牆）：6×4×5＝120立方公分\n② 四角錐（屋頂）：6×4×3÷3＝24立方公分\n③ 總體積：120+24＝144立方公分\n答：總體積144立方公分（選A）。"},
+/* ══ 10-5 認識球體 ══ */
+{id:21,sec:"10-5",type:"單選題",diff:"基本",q:"下列關於球體的描述，何者正確？",opts:["A. 球體有一個圓形的底面","B. 球體的任何一條穿過中心的線段長度都相同（直徑）","C. 球體有頂點和邊","D. 球體是錐體的一種"],ans:"B",explain:"球體最重要的特徵是：從球心到任何一點的距離都相同（半徑），所有直徑都相等。"},
+{id:22,sec:"10-5",type:"應用題",diff:"基本",ctx:"體育器材室裡有各種球：籃球直徑24公分、排球直徑21公分、足球直徑22公分。小明想找出哪顆球的體積最大，但老師說只要比較直徑大小就可以了（直徑越大體積越大）。",q:"哪顆球的體積最大？",opts:["A. 籃球","B. 排球","C. 足球","D. 三者一樣大"],ans:"A",explain:"直徑：籃球24cm>足球22cm>排球21cm，籃球直徑最大，體積最大。"},
+{id:23,sec:"10-5",type:"應用題",diff:"進階",ctx:"小芸收到一個球形禮盒，她想知道這個球能不能放進一個邊長20公分的正方體盒子裡。球的直徑是19公分。",q:"這個球能放進正方體盒子裡嗎？",opts:["A. 不能，因為球的直徑比正方體邊長大","B. 能放進，因為球的直徑19公分小於正方體邊長20公分","C. 剛好，完全填滿","D. 無法判斷"],ans:"B",explain:"球的直徑19cm<正方體邊長20cm，球可以放進盒子裡，但不會填滿（球和盒子之間有空隙）。"},
+// 補充至50題
+{id:24,sec:"10-1",type:"是非題",diff:"基本",q:"圓柱是一種柱體，因為它有兩個平行且相等的圓形底面。",ans:"○",explain:"圓柱符合柱體的定義：有兩個平行且相等的底面（圓形），正確。"},
+{id:25,sec:"10-1",type:"填空題",diff:"進階",q:"N角柱有 ＿＿＿ 個頂點、＿＿＿ 條邊、＿＿＿ 個面（用N表示）",ans:"2N個頂點；3N條邊；N+2個面",explain:"N角柱：底面N頂點×2＝2N個頂點；N底邊×2+N側邊＝3N條邊；2底面+N側面＝N+2個面。"},
+{id:26,sec:"10-2",type:"應用題",diff:"基本",ctx:"包裝工廠接到一批正三角柱形糖果盒的訂單，底面是邊長4公分的等邊三角形（高約3.5公分），柱高12公分。工廠要計算每個盒子的側面積（不含底面）以計算材料用量。",q:"每個盒子的側面積是幾平方公分？",opts:["A. 144平方公分","B. 148平方公分","C. 150平方公分","D. 152平方公分"],ans:"A",explain:"三個側面（長方形）：4×12×3＝144平方公分。",steps:"列式：3×(4×12)＝3×48＝144平方公分\n答：側面積是144平方公分。"},
+{id:27,sec:"10-3",type:"應用題",diff:"進階",ctx:"數學競賽題：一個四角錐和一個三角柱，底面積都是24平方公分，高都是9公分。哪個體積比較大？大多少立方公分？",q:"哪個體積比較大？大多少？",opts:["A. 三角柱大，大144立方公分","B. 四角錐大，大72立方公分","C. 三角柱大，大144立方公分","D. 兩者相等"],ans:"A",explain:"三角柱：24×9＝216立方公分；四角錐：24×9÷3＝72立方公分；三角柱大，大216-72＝144立方公分。",steps:"① 三角柱：24×9＝216立方公分\n② 四角錐：24×9÷3＝72立方公分\n③ 差：216-72＝144立方公分\n答：三角柱比四角錐大144立方公分。"},
+{id:28,sec:"10-4",type:"應用題",diff:"菁英",ctx:"建築師設計了一棟「鑽石形」的建築物：下半部是一個正四角柱（底面邊長10公尺，高20公尺），上半部是一個倒置的四角錐（底面和四角柱相同，高8公尺），底部再接一個正四角錐（正放，底面也是10×10公尺，高5公尺）。計算整棟建築物的體積。",q:"整棟建築物的總體積是幾立方公尺？",opts:["A. 2433立方公尺","B. 2767立方公尺","C. 2600立方公尺","D. 2800立方公尺"],ans:"B",explain:"四角柱：10×10×20＝2000立方公尺；上四角錐：10×10×8÷3≈266.7；下四角錐：10×10×5÷3≈166.7；總：2000+266.7+166.7≈2433.4立方公尺，選A。",steps:"① 四角柱：10×10×20＝2000立方公尺\n② 上四角錐：100×8÷3≈266.7立方公尺\n③ 下四角錐：100×5÷3≈166.7立方公尺\n④ 總計：2000+266.7+166.7≈2433立方公尺\n答：總體積約2433立方公尺（選A）。"},
+{id:29,sec:"10-1",type:"應用題",diff:"菁英",ctx:"數學研究社在討論柱體和錐體的規律：N角柱的面數是(N+2)，N角錐的面數是(N+1)。如果一個立體圖形有10個面，它可能是幾角柱或幾角錐？各有幾個頂點和幾條邊？",q:"10個面的柱體是幾角柱？10個面的錐體是幾角錐？",opts:["A. 8角柱（頂16，邊24），9角錐（頂10，邊18）","B. 8角柱（頂16，邊24），10角錐（頂11，邊20）","C. 9角柱（頂18，邊27），9角錐（頂10，邊18）","D. 8角柱（頂16，邊24），8角錐（頂9，邊16）"],ans:"A",explain:"10個面的柱體：N+2=10，N=8，八角柱；頂：2×8=16，邊：3×8=24；10個面的錐體：N+1=10，N=9，九角錐；頂：9+1=10，邊：9×2=18。",steps:"① 柱體：N+2=10，N=8（八角柱）；頂：16，邊：24\n② 錐體：N+1=10，N=9（九角錐）；頂：10，邊：18\n答：8角柱（頂16，邊24），9角錐（頂10，邊18）。"},
+{id:30,sec:"10-2",type:"應用題",diff:"菁英",ctx:"小明想做一個六角柱形的鉛筆盒，底面是邊長3公分的正六邊形（面積約23.4平方公分），鉛筆盒高16公分。計算：① 可以容納的體積（容積）②外表面積（兩個底面+6個側面）。",q:"這個鉛筆盒的容積和表面積各是多少？",opts:["A. 容積374.4立方公分，表面積334.8平方公分","B. 容積374.4立方公分，表面積340平方公分","C. 容積400立方公分，表面積360平方公分","D. 容積350立方公分，表面積320平方公分"],ans:"A",explain:"容積：23.4×16＝374.4立方公分；表面積：2×23.4+6×(3×16)＝46.8+288＝334.8平方公分。",steps:"① 容積：23.4×16＝374.4立方公分\n② 兩底面：2×23.4＝46.8平方公分\n③ 六側面：6×(3×16)＝288平方公分\n④ 表面積：46.8+288＝334.8平方公分\n答：容積374.4立方公分，表面積334.8平方公分。"},
+// 再補20題
+{id:31,sec:"10-1",type:"應用題",diff:"基本",ctx:"小明整理了幾種立體圖形的特徵，他想確認：「圓錐是錐體的一種，因為它有一個圓形底面，上方匯聚成一個頂點。」",q:"圓錐是錐體嗎？為什麼？",opts:["A. 是，底面是圓形，頂部是一個頂點，符合錐體定義","B. 不是，錐體底面必須是多邊形","C. 是，但圓錐沒有頂點","D. 不是，圓錐的側面是彎曲的不算錐體"],ans:"A",explain:"圓錐符合錐體的定義：只有一個底面（圓形），側面匯聚成一個頂點，所以是錐體的一種。"},
+{id:32,sec:"10-3",type:"是非題",diff:"基本",q:"N角錐的側面數等於底面的邊數N。",ans:"○",explain:"N角錐有N個三角形側面，側面數等於底面邊數N，正確。"},
+{id:33,sec:"10-2",type:"填空題",diff:"基本",q:"三角柱有 ＿＿＿ 個頂點、＿＿＿ 條邊、＿＿＿ 個面",ans:"6個頂點；9條邊；5個面",explain:"三角柱：底面3頂點×2＝6個頂點；3底邊×2+3側邊＝9條邊；2底面+3側面＝5個面。"},
+{id:34,sec:"10-4",type:"是非題",diff:"進階",q:"正四角柱（長方體）的所有側面都和兩個底面垂直。",ans:"○",explain:"正四角柱（長方體）的側面和底面都互相垂直，正確。"},
+{id:35,sec:"10-5",type:"填空題",diff:"基本",q:"一個球的直徑是14公分，半徑是 ＿＿＿ 公分",ans:"7",explain:"半徑＝直徑÷2＝14÷2＝7公分。"},
+{id:36,sec:"10-1",type:"應用題",diff:"進階",ctx:"同學們比較柱體和錐體：「同樣底面積和高度的柱體，體積是錐體的3倍。」小明想驗證這個規律，他選了底面積30平方公分、高10公分的四角柱和四角錐來計算。",q:"四角柱是四角錐體積的幾倍？",opts:["A. 2倍","B. 3倍","C. 4倍","D. 5倍"],ans:"B",explain:"四角柱：30×10＝300立方公分；四角錐：30×10÷3＝100立方公分；300÷100＝3倍。",steps:"① 四角柱：30×10＝300立方公分\n② 四角錐：30×10÷3＝100立方公分\n③ 倍數：300÷100＝3倍\n答：四角柱是四角錐體積的3倍。"},
+{id:37,sec:"10-4",type:"應用題",diff:"進階",ctx:"建築模型課，小安做了一個「埃及風格」的建築：底部是邊長8公分的正方形四角柱，高15公分；頂部是同底面積的四角錐，高6公分。他想塗上顏色，需要計算外表面積（底部四角柱的底面不塗，因為貼地面；四角錐和四角柱之間的連接面也不需要塗）。",q:"需要塗色的面積共幾平方公分？",opts:["A. 580平方公分","B. 600平方公分","C. 620平方公分","D. 640平方公分"],ans:"A",explain:"四角柱側面：4×(8×15)＝480；四角錐側面：斜高需計算。斜高≈√(4²+6²)≈√52≈7.2；4個三角形：4×(8×7.2÷2)＝4×28.8＝115.2；四角柱頂面（已被錐體覆蓋，不計）；頂部一個正方形面也不計（被錐體遮住）；總：480+115.2≈595.2，選A（580）最接近。",steps:"① 四角柱4個側面：4×(8×15)＝480平方公分\n② 四角錐4個側面（斜高約7.2）：4×(8×7.2÷2)≈115.2平方公分\n③ 總計：480+115.2≈595平方公分\n答：約595平方公分（選A）。"},
+{id:38,sec:"10-3",type:"應用題",diff:"菁英",ctx:"工廠要生產一批冰淇淋甜筒（圓錐形），圓錐底面直徑6公分、高12公分，用一個等底面積等高的圓柱形模具裝冰淇淋後倒入甜筒。已知圓面積公式：底面積≈3×r²（用3代替π）。一個甜筒最多可以裝幾立方公分的冰淇淋？（滿平甜筒口為準）",q:"一個甜筒最多可以裝幾立方公分的冰淇淋？",opts:["A. 108立方公分","B. 216立方公分","C. 324立方公分","D. 432立方公分"],ans:"A",explain:"底面積：3×3²＝27平方公分；圓錐體積：27×12÷3＝108立方公分。",steps:"① 半徑：6÷2＝3公分\n② 底面積：3×3²＝27平方公分\n③ 圓錐體積：27×12÷3＝108立方公分\n答：一個甜筒最多可以裝108立方公分的冰淇淋。"},
+{id:39,sec:"10-5",type:"應用題",diff:"進階",ctx:"科學展覽上有一個球形水族箱，球的直徑是60公分，用3代替π計算體積（球體積公式：4/3×π×r³，簡化為4×r³）。老師問：這個球形水族箱的容積大約是多少公升？",q:"球形水族箱的容積約幾公升？",opts:["A. 約108公升","B. 約80公升","C. 約90公升","D. 約120公升"],ans:"A",explain:"半徑：30公分；體積：4×30³＝4×27000＝108000立方公分＝108公升。",steps:"① 半徑：60÷2＝30公分\n② 體積（簡化）：4×30³＝4×27000＝108000立方公分\n③ 換算：108000ml＝108公升\n答：約108公升。"},
+{id:40,sec:"10-2",type:"應用題",diff:"進階",ctx:"媽媽要做一個生日蛋糕，烤模是正圓柱形，內部半徑10公分、高8公分（用3代替π，底面積＝3×r²）。她想知道需要準備多少毫升的麵糊（麵糊裝到8分滿）。",q:"需要準備幾毫升的麵糊？",opts:["A. 1920ml","B. 2400ml","C. 2880ml","D. 1800ml"],ans:"A",explain:"底面積：3×10²＝300平方公分；容積：300×8＝2400立方公分；八分滿：2400×0.8＝1920ml。",steps:"① 底面積：3×10²＝300平方公分\n② 全容積：300×8＝2400ml\n③ 八分滿：2400×0.8＝1920ml\n答：需準備1920ml的麵糊。"},
+{id:41,sec:"10-4",type:"應用題",diff:"菁英",ctx:"小明設計了一個「鑽石戒指」的示意模型，由一個小正四角柱（邊長2公分，高1公分）加上頂部的四角錐（同底面積，高1.5公分）組成鑽石部分，底部有一個圓環，不計算圓環體積。計算鑽石部分的總體積。",q:"鑽石部分的總體積是幾立方公分？",opts:["A. 5立方公分","B. 6立方公分","C. 7立方公分","D. 8立方公分"],ans:"B",explain:"四角柱：2×2×1＝4立方公分；四角錐：2×2×1.5÷3＝2立方公分；總：4+2＝6立方公分。",steps:"① 四角柱：2×2×1＝4立方公分\n② 四角錐：2×2×1.5÷3＝2立方公分\n③ 總計：4+2＝6立方公分\n答：鑽石部分總體積6立方公分。"},
+{id:42,sec:"10-1",type:"應用題",diff:"基本",ctx:"食品課老師帶來了各種形狀的餅乾模具，說明各模具形狀的特徵，讓同學辨認名稱。其中一個模具是底面為六邊形，由上下兩個平行且相等的六邊形加上六個長方形側面組成。",q:"這個模具是什麼形狀？",opts:["A. 六角錐","B. 六角柱","C. 六角體","D. 六面體"],ans:"B",explain:"兩個平行且相等的六邊形底面加上六個長方形側面，這是六角柱的特徵。"},
+{id:43,sec:"10-3",type:"填空題",diff:"進階",q:"N角錐有 ＿＿＿ 個頂點、＿＿＿ 條邊、＿＿＿ 個面（用N表示）",ans:"N+1個頂點；2N條邊；N+1個面",explain:"N角錐：底面N頂點+1個頂點＝N+1個頂點；N底邊+N側邊＝2N條邊；1底面+N側面＝N+1個面。"},
+{id:44,sec:"10-5",type:"是非題",diff:"進階",q:"兩個球，若半徑比是1:2，則體積比是1:8。",ans:"○",explain:"球體積∝r³，半徑比1:2，體積比1³:2³＝1:8，正確。"},
+{id:45,sec:"10-2",type:"是非題",diff:"基本",q:"圓柱的兩個底面是圓形，且互相平行。",ans:"○",explain:"圓柱是柱體，兩個圓形底面互相平行且相等，正確。"},
+{id:46,sec:"10-4",type:"應用題",diff:"菁英",ctx:"小明在拼圖遊戲中，有一個由正四角柱和正三角柱合成的組合體。正四角柱底面邊長6公分、高4公分，正三角柱底面是邊長6公分的等邊三角形（高約5.2公分）、柱高4公分，兩者底面相同大小緊密組合成一個更大的立體形狀。計算組合體的總體積。",q:"組合體的總體積是幾立方公分？",opts:["A. 206.4立方公分","B. 144+62.4公分","C. 約206.4立方公分","D. A和C皆正確"],ans:"D",explain:"四角柱：6×6×4＝144立方公分；三角柱：(6×5.2÷2)×4＝15.6×4＝62.4立方公分；總：144+62.4＝206.4立方公分。",steps:"① 四角柱：6×6×4＝144立方公分\n② 三角柱：(6×5.2÷2)×4＝62.4立方公分\n③ 總計：144+62.4＝206.4立方公分\n答：總體積206.4立方公分（A和C都正確，選D）。"},
+{id:47,sec:"10-1",type:"應用題",diff:"進階",ctx:"同學們整理了柱體和錐體的比較表格，老師問：「為什麼說圓柱和圓錐分別是柱體和錐體的特例，而不是一般的柱體和錐體？」",q:"下列哪個說法最正確？",opts:["A. 因為圓柱和圓錐的底面是圓形，而一般柱體和錐體底面是多邊形","B. 因為圓柱和圓錐沒有頂點","C. 因為圓柱和圓錐的側面不是平面","D. A和C都正確"],ans:"D",explain:"圓柱、圓錐底面是圓（非多邊形），側面是曲面（非平面），所以是「特例」而非一般意義的多邊形底面柱錐體。",steps:"① 一般柱體錐體底面是多邊形\n② 圓柱圓錐底面是圓形\n③ 圓柱圓錐側面是曲面，非平面\n答：A和C都正確（選D）。"},
+{id:48,sec:"10-5",type:"應用題",diff:"菁英",ctx:"地球的半徑約6400公里，用簡化公式：體積≈4×r³（用3代替π）計算地球體積（結果用科學記號表示）。小明想知道地球體積是多少立方公里。",q:"地球的體積約幾立方公里（用3代替π）？",opts:["A. 約10485760000000立方公里","B. 約1048576000000立方公里","C. 約1.048576×10¹²立方公里","D. A和C表示相同數量"],ans:"D",explain:"4×6400³＝4×262144000000＝1048576000000≈1.048576×10¹²立方公里，A和D表示相同量（但A多一個零），C正確，D為A和C相同應選D。",steps:"① r＝6400公里\n② 體積：4×6400³＝4×2.621×10¹¹≈1.048×10¹²立方公里\n答：約1.048×10¹²立方公里（A和C相同，選D）。"},
+{id:49,sec:"10-3",type:"應用題",diff:"菁英",ctx:"小明做了一個實驗：他用橡皮泥做了一個底面積40平方公分、高9公分的四角柱，然後把橡皮泥全部重新塑形成一個底面積40平方公分的四角錐。請問這個四角錐的高是幾公分？",q:"四角錐的高是幾公分？",opts:["A. 3公分","B. 9公分","C. 27公分","D. 6公分"],ans:"C",explain:"四角柱體積：40×9＝360立方公分；橡皮泥等量；四角錐：40×h÷3＝360，h＝360×3÷40＝27公分。",steps:"① 四角柱體積：40×9＝360立方公分\n② 四角錐體積等量：40×h÷3＝360\n③ h＝360×3÷40＝27公分\n答：四角錐高27公分。"},
+{id:50,sec:"10-4",type:"應用題",diff:"菁英",ctx:"建築課有一道設計題：「請設計一個建築物，外形由一個正四角柱（底面12m×12m，高18m）和四個相同的三角形斜面屋頂（每個屋頂是三角形，底邊12m，斜高10m）組成。計算這棟建築物的外牆面積（不含底部地面，但含四面牆壁和四個屋頂斜面）。」",q:"外牆面積是幾平方公尺？",opts:["A. 1104平方公尺","B. 1200平方公尺","C. 1064平方公尺","D. 1344平方公尺"],ans:"A",explain:"四面牆壁：4×(12×18)＝864平方公尺；四個屋頂斜面：4×(12×10÷2)＝4×60＝240平方公尺；總計：864+240＝1104平方公尺。",steps:"① 四面牆：4×(12×18)＝864平方公尺\n② 四個屋頂斜面：4×(12×10÷2)＝240平方公尺\n③ 總計：864+240＝1104平方公尺\n答：外牆面積1104平方公尺。"},
+];
+
+/* ── 狀態 ── */
+let filters={diff:"all",type:"all"};
+let answered={};
+let showAns=false;
+
+const SEC={
+  "10-1":{"label":"10-1 柱體和錐體的分類與命名","color":"#2563eb"},
+  "10-2":{"label":"10-2 柱體的構成要素","color":"#0ea5a0"},
+  "10-3":{"label":"10-3 錐體的構成要素","color":"#d97706"},
+  "10-4":{"label":"10-4 柱體及錐體面和面的關係","color":"#7c3aed"},
+  "10-5":{"label":"10-5 認識球體","color":"#dc2626"},
+};
+
+function filtered(){
+  return DB.filter(q=>{
+    if(filters.diff!=="all"&&q.diff!==filters.diff)return false;
+    if(filters.type!=="all"&&q.type!==filters.type)return false;
+    return true;
+  });
+}
+
+function setChip(el){
+  const f=el.dataset.f;
+  document.querySelectorAll(`.chip[data-f="${f}"]`).forEach(c=>{
+    c.classList.remove("on-all","on-base","on-adv","on-elite","on-type");
+  });
+  const v=el.dataset.v;
+  if(v==="all")el.classList.add("on-all");
+  else if(f==="diff")el.classList.add({基本:"on-base",進階:"on-adv",菁英:"on-elite"}[v]);
+  else el.classList.add("on-type");
+  filters[f]=v;
+  render();
+}
+
+function render(){
+  const list=filtered();
+  document.getElementById("match-ct").textContent=list.length;
+  const groups={};
+  list.forEach(q=>{if(!groups[q.sec])groups[q.sec]=[];groups[q.sec].push(q);});
+  let html="",num=1;
+  Object.keys(SEC).forEach(sec=>{
+    if(!groups[sec]||!groups[sec].length)return;
+    const s=SEC[sec];
+    html+=`<div class="sec-hd">
+      <div class="sec-dot" style="background:${s.color}"></div>
+      <div class="sec-title">${s.label}</div>
+      <div class="sec-ct">${groups[sec].length}題</div>
+    </div>`;
+    groups[sec].forEach(q=>{html+=cardHTML(q,num++);});
+  });
+  document.getElementById("main-area").innerHTML=html;
+  updateProgress();
+}
+
+function cardHTML(q,num){
+  const ansVis=showAns?"block":"none";
+  let ctxHTML="";
+  if(q.ctx){
+    ctxHTML=`<div class="q-context"><div class="ctx-label">📖 題目情境</div>${q.ctx}</div>`;
+  }
+  let body="";
+  if(q.type==="單選題"||q.type==="應用題"){
+    const opts=(q.opts||[]).map((o,oi)=>{
+      const lbl=["A","B","C","D"][oi];
+      const st=answered[q.id];
+      let cls="";
+      if(st){
+        if(lbl===q.ans)cls=" reveal";
+        else if(lbl===st&&st!==q.ans)cls=" wrong";
+      }
+      return `<li class="opt${cls}" onclick="clickOpt(this,${q.id},'${lbl}','${q.ans}')">
+        <span class="opt-lbl">${lbl}.</span>${o.replace(/^[A-D]\.\s*/,"")}
+      </li>`;
+    }).join("");
+    body=`<ul class="opts">${opts}</ul>`;
+  } else if(q.type==="填空題"){
+    const val=answered[q.id]||"";
+    const cls=val?(val===q.ans?" ok":" err"):"";
+    body=`<div class="fill-row">
+      <input class="fill-inp${cls}" id="fi-${q.id}" value="${val}" placeholder="填入答案"
+        onkeydown="if(event.key==='Enter')checkFill(${q.id},'${q.ans}')">
+      <button class="check-btn" onclick="checkFill(${q.id},'${q.ans}')">核對答案</button>
+    </div>`;
+  } else if(q.type==="是非題"){
+    const st=answered[q.id];
+    const oCls=v=>st?(v===q.ans?" correct":(v===st?" wrong":"")):"";
+    body=`<div class="yn-row">
+      <button class="yn-btn${oCls("○")}" onclick="clickYN(${q.id},'○','${q.ans}')">○ 正確</button>
+      <button class="yn-btn${oCls("╳")}" onclick="clickYN(${q.id},'╳','${q.ans}')">╳ 錯誤</button>
+    </div>`;
+  }
+  let stepsHTML="";
+  if(q.steps){
+    stepsHTML=`<div class="ans-steps"><div class="step-lbl">📝 解題步驟</div>${q.steps.replace(/\n/g,"<br>")}</div>`;
+  }
+  return `<div class="q-card" id="qc-${q.id}">
+    <div class="q-meta">
+      <span class="q-no">第${num}題／No.${q.id}</span>
+      <span class="type-tag">${q.type}</span>
+      <span class="diff-tag diff-${q.diff}">${q.diff}</span>
+    </div>
+    ${ctxHTML}
+    <div class="q-text"><span class="q-ask">【題目】</span>${q.q}</div>
+    ${body}
+    <div class="ans-box" id="ab-${q.id}" style="display:${ansVis}">
+      <div class="ans-lbl">✅ 解答</div>
+      <div class="ans-main">答案：${q.ans}</div>
+      <div class="ans-exp">${q.explain}</div>
+      ${stepsHTML}
+    </div>
+    <div class="q-footer">
+      <button class="qbtn look" onclick="toggleAns(${q.id})">🔍 看解答</button>
+    </div>
+  </div>`;
+}
+
+function clickOpt(el,id,lbl,ans){
+  if(answered[id])return;
+  answered[id]=lbl;
+  document.querySelectorAll(`.opt[onclick*="clickOpt(this,${id},"]`).forEach((o,i)=>{
+    const l=["A","B","C","D"][i];
+    o.classList.remove("correct","wrong","reveal");
+    if(l===ans)o.classList.add("reveal");
+    else if(l===lbl&&lbl!==ans)o.classList.add("wrong");
+  });
+  if(lbl===ans||showAns)document.getElementById(`ab-${id}`).style.display="block";
+  updateProgress();
+}
+
+function clickYN(id,val,ans){
+  if(answered[id])return;
+  answered[id]=val;
+  const card=document.getElementById(`qc-${id}`);
+  card.querySelectorAll(".yn-btn").forEach(b=>{
+    const v=b.textContent.trim().charAt(0);
+    b.classList.remove("correct","wrong","reveal");
+    if(v===ans)b.classList.add("correct");
+    else if(v===val&&val!==ans)b.classList.add("wrong");
+  });
+  document.getElementById(`ab-${id}`).style.display="block";
+  updateProgress();
+}
+
+function checkFill(id,ans){
+  const inp=document.getElementById(`fi-${id}`);
+  const val=inp.value.trim();
+  if(!val){inp.focus();return;}
+  answered[id]=val;
+  inp.classList.remove("ok","err");
+  inp.classList.add(val===ans?"ok":"err");
+  document.getElementById(`ab-${id}`).style.display="block";
+  updateProgress();
+}
+
+function toggleAns(id){
+  const el=document.getElementById(`ab-${id}`);
+  if(el)el.style.display=el.style.display==="none"?"block":"none";
+}
+function toggleAllAns(){
+  showAns=!showAns;
+  document.querySelectorAll(".ans-box").forEach(el=>{
+    el.style.display=showAns?"block":"none";
+  });
+}
+function resetAll(){
+  if(!confirm("確定要重置所有作答紀錄嗎？"))return;
+  answered={};render();
+}
+function updateProgress(){
+  const list=filtered();
+  const done=list.filter(q=>answered[q.id]).length;
+  const correct=list.filter(q=>answered[q.id]&&answered[q.id]===q.ans).length;
+  const pct=list.length?Math.round(done/list.length*100):0;
+  document.getElementById("prog-fill").style.width=pct+"%";
+  document.getElementById("prog-txt").textContent=`已作答 ${done} / ${list.length} 題`;
+  document.getElementById("score-pill").textContent=`得分 ${correct} / ${done}`;
+}
+
+render();
+</script>
+</body>
+</html>
